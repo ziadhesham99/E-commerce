@@ -1,93 +1,98 @@
-import { create } from 'zustand'
-import Cookies from 'js-cookie'
-import axios from 'axios'
+import { create } from 'zustand';
+import Cookies from 'js-cookie';
+import axios from 'axios';
 
-
-type darkMode ={
-    isDarkMode:boolean
-}
+type darkMode = {
+  isDarkMode: boolean;
+};
 type darkModeAction = {
-    toggleDarkMode:(isDarkMode:darkMode['isDarkMode']) => void,
-}
+  toggleDarkMode: (isDarkMode: darkMode['isDarkMode']) => void;
+};
 
-export const useDarkMode = create<darkMode & darkModeAction>((set) => ({
-    isDarkMode: JSON.parse(localStorage.getItem('darkMode') || 'false'), // Initialize from localStorage
-    toggleDarkMode: () => set((state) => {
-        const newDarkMode = !state.isDarkMode; // Toggle the current state
-        localStorage.setItem('darkMode', JSON.stringify(newDarkMode)); // Persist in localStorage
-        return { isDarkMode: newDarkMode }; // Update the state
+export const useDarkMode = create<darkMode & darkModeAction>(set => ({
+  isDarkMode: JSON.parse(localStorage.getItem('darkMode') || 'false'), // Initialize from localStorage
+  toggleDarkMode: () =>
+    set(state => {
+      const newDarkMode = !state.isDarkMode; // Toggle the current state
+      localStorage.setItem('darkMode', JSON.stringify(newDarkMode)); // Persist in localStorage
+      return { isDarkMode: newDarkMode }; // Update the state
     }),
 }));
 
 type sideMenuState = {
-    isActive: boolean
-}
+  isActive: boolean;
+};
 type sideMenuAction = {
-    toggleSideMenu: (isActive: sideMenuState['isActive']) => void
-}
-export const useSideMenuState = create<sideMenuState & sideMenuAction>((set) => ({
-    isActive: false,
-    toggleSideMenu: (isActive) => set(() => ({ isActive: isActive })),
-}))
+  toggleSideMenu: (isActive: sideMenuState['isActive']) => void;
+};
+export const useSideMenuState = create<sideMenuState & sideMenuAction>(set => ({
+  isActive: false,
+  toggleSideMenu: isActive => set(() => ({ isActive: isActive })),
+}));
 
 interface AuthState {
-    refreshToken: string | null;
-    saveRefreshToken:(token:string)=> void;
-    loadRefreshToken:()=> void;
-    deleteRefreshToken:()=> void;
-    login: (username: string, password:string )=>Promise<void>;
+  refreshToken: string | null;
+  saveRefreshToken: (token: string) => void;
+  loadRefreshToken: () => void;
+  deleteRefreshToken: () => void;
+  login: (username: string, password: string) => Promise<void>;
 }
 
-export const useAuthStore = create<AuthState>((set) => ({
-    refreshToken: null,
+export const useAuthStore = create<AuthState>(set => ({
+  refreshToken: null,
 
-    // Save refresh token to cookies and update state
-    saveRefreshToken: (token: string) => {
-        Cookies.set('refreshToken', token, { expires: 30, secure: true, sameSite: 'strict' });
-        set({ refreshToken: token });
-    },
+  // Save refresh token to cookies and update state
+  saveRefreshToken: (token: string) => {
+    Cookies.set('refreshToken', token, {
+      expires: 30,
+      secure: true,
+      sameSite: 'strict',
+    });
+    set({ refreshToken: token });
+  },
 
-    // Load refresh token from cookies on app start
-    loadRefreshToken: () => {
-        const savedToken = Cookies.get('refreshToken');
-        if (savedToken) {
-            set({ refreshToken: savedToken });
-        }
-    },
+  // Load refresh token from cookies on app start
+  loadRefreshToken: () => {
+    const savedToken = Cookies.get('refreshToken');
+    if (savedToken) {
+      set({ refreshToken: savedToken });
+    }
+  },
 
-    // Delete refresh token from cookies and reset state
-    deleteRefreshToken: () => {
-        Cookies.remove('refreshToken');
-        set({ refreshToken: null });
-    },
+  // Delete refresh token from cookies and reset state
+  deleteRefreshToken: () => {
+    Cookies.remove('refreshToken');
+    set({ refreshToken: null });
+  },
 
-    // Login function to authenticate and retrieve the refresh token from API
-    login: async (email: string, password: string) => {
-        try {
-            const response = await axios.post(api+'/auth/login', {
-                email,
-                password,
-            });
+  // Login function to authenticate and retrieve the refresh token from API
+  login: async (email: string, password: string) => {
+    try {
+      const response = await axios.post(api + '/auth/login', {
+        email,
+        password,
+      });
 
-            // Assuming the API response contains a refresh token in `response.data.refreshToken`
-            const token = response.data.refreshToken;
-            set({ refreshToken: token });
-            Cookies.set('refreshToken', token, { expires: 30 }); // Save to cookies
-        } catch (error) {
-            console.error("Login failed:", error);
-        }
-    },
+      // Assuming the API response contains a refresh token in `response.data.refreshToken`
+      const token = response.data.refreshToken;
+      set({ refreshToken: token });
+      Cookies.set('refreshToken', token, { expires: 30 }); // Save to cookies
+    } catch (error) {
+      console.error('Login failed:', error);
+    }
+  },
 }));
 type accessTokenState = {
-    accessToken: string
-}
+  accessToken: string;
+};
 type AccessTokenAction = {
-    changeAccessToken: (isActive: accessTokenState['accessToken']) => void
-}
-export const useAccessToken = create<accessTokenState & AccessTokenAction>((set) => ({
-    accessToken:"",
-    changeAccessToken: (accessToken) => set(() => ({ accessToken: accessToken })),
-}))
+  changeAccessToken: (isActive: accessTokenState['accessToken']) => void;
+};
+export const useAccessToken = create<accessTokenState & AccessTokenAction>(
+  set => ({
+    accessToken: '',
+    changeAccessToken: accessToken => set(() => ({ accessToken: accessToken })),
+  }),
+);
 
-export const api = "https://colt-outgoing-starfish.ngrok-free.app"
-
+export const api = 'http://127.0.0.1:3004';

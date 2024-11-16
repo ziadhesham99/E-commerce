@@ -1,30 +1,76 @@
-import axios from 'axios'
-import {api} from "./store.tsx";
+import axios from 'axios';
 
-async function getAccessToken (): Promise<string> {
-    const res =  await axios.patch(api+"/auth/refresh")
-        .then((res) => res.data)
-        .catch((error) => console.log(error))
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
-    return res.accessToken.toString()
+interface IMakeApiCallConfig {
+  method: Method;
+  url: string;
+  data?: unknown;
+  content?: string;
+  auth?: boolean;
+  newAccessToken?: boolean;
 }
 
-export async function makeApiCall(method: string, url: string, data: object, type?:string) {
-    let accessToken = ''//await getAccessToken();
+const customAxios = axios.create({
+  baseURL: 'http://127.0.0.1:3001',
+  withCredentials: true,
+});
 
-    return await axios({
-        method,
-        url: api+url,
-        data,
-        headers: {
-            Authorization : `Bearer ${accessToken}`,
-            "Content-Type": type==='multipart'?"multipart/form-data" :'application/json'
-        }
-    }).then((res)=>res.data).catch(async (error)=>{
-        console.log(error)
-        if(error.statusCode == 401) {
-            accessToken = await getAccessToken()
-            await makeApiCall(method, url, data, type)
-        }
+const getNewAccessToken = async () => {
+  return await makeApiCall({ method: 'POST', url: '/auth/refresh' })
+    .then(data => {
+      return data?.accessToken;
+    })
+    .catch(error => {
+      if (error.response.data.message == 'Token is invalid')
+        window.location.replace('/login');
+      else console.log(error);
     });
-}
+};
+
+export const getAccessToken = async (newAccessToken?: boolean) => {
+  let accessToken: string;
+  if (!accessToken && !newAccessToken)
+    accessToken = (await getNewAccessToken()) as string;
+
+  if (newAccessToken) accessToken = (await getNewAccessToken()) as string;
+  return accessToken;
+};
+
+export const makeApiCall = async ({
+  method,
+  url,
+  data,
+  content,
+  auth,
+  newAccessToken,
+}: IMakeApiCallConfig) => {
+  const accessToken: string = auth ? await getAccessToken(newAccessToken) : '';
+
+  return await customAxios({
+    method,
+    url,
+    data,
+    headers: {
+      'Content-Type':
+        content == 'multipart' ? 'multipart/form-data' : 'application/json',
+      Authorization: accessToken ? `Bearer ${accessToken}` : '',
+    },
+  })
+    .then(res => {
+      if (res.data?.success) return res.data.data;
+      return res;
+    })
+    .catch(error => {
+      if (error.response.data.statusCode == 401 && !newAccessToken)
+        makeApiCall({
+          method,
+          url,
+          data,
+          content,
+          auth: true,
+          newAccessToken: true,
+        });
+      throw error;
+    });
+};
