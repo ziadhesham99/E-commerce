@@ -29,9 +29,8 @@ const getNewAccessToken = async () => {
 };
 
 export const getAccessToken = async (newAccessToken?: boolean) => {
-  let accessToken: string;
-  if (!accessToken && !newAccessToken)
-    accessToken = (await getNewAccessToken()) as string;
+  let accessToken: string = '';
+  accessToken ||= newAccessToken ? '' : ((await getNewAccessToken()) as string);
 
   if (newAccessToken) accessToken = (await getNewAccessToken()) as string;
   return accessToken;
@@ -54,7 +53,7 @@ export const makeApiCall = async ({
     headers: {
       'Content-Type':
         content == 'multipart' ? 'multipart/form-data' : 'application/json',
-      Authorization: accessToken ? `Bearer ${accessToken}` : '',
+      Authorization: `Bearer ${accessToken}`,
     },
   })
     .then(res => {
@@ -62,6 +61,11 @@ export const makeApiCall = async ({
       return res;
     })
     .catch(error => {
+      console.log(
+        error.response?.data?.statusCode,
+        error.response?.data?.message,
+      );
+
       if (error.response.data.statusCode == 401 && !newAccessToken)
         makeApiCall({
           method,
