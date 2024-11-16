@@ -12,7 +12,7 @@ interface IMakeApiCallConfig {
 }
 
 const customAxios = axios.create({
-  baseURL: 'http://127.0.0.1:3001',
+  baseURL: import.meta.env.VITE_BAKCEND_BASE_URL,
   withCredentials: true,
 });
 
