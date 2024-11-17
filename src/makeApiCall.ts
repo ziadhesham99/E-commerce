@@ -22,13 +22,13 @@ const getNewAccessToken = async () => {
       return data?.accessToken;
     })
     .catch(error => {
-      if (error.response.data.message == 'Token is invalid')
+      if (error.response?.data?.message == 'Token is invalid')
         window.location.replace('/login');
       else console.log(error);
     });
 };
 
-export const getAccessToken = async (newAccessToken?: boolean) => {
+const getAccessToken = async (newAccessToken?: boolean) => {
   let accessToken: string = '';
   accessToken ||= newAccessToken ? '' : ((await getNewAccessToken()) as string);
 
@@ -57,7 +57,7 @@ export const makeApiCall = async ({
     },
   })
     .then(res => {
-      if (res.data?.success) return res.data.data;
+      if (res.data?.success) return res.data?.data;
       return res;
     })
     .catch(error => {
@@ -66,7 +66,7 @@ export const makeApiCall = async ({
         error.response?.data?.message,
       );
 
-      if (error.response.data.statusCode == 401 && !newAccessToken)
+      if (error.response?.data?.statusCode == 401 && !newAccessToken)
         makeApiCall({
           method,
           url,
