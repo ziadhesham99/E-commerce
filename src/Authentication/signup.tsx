@@ -1,20 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDarkMode } from '../store.tsx';
-import { makeApiCall } from '../makeApiCall.ts';
+import { makeApiCall } from '../makeApiCall.tsx';
 
 function SignUp() {
   const [firstname, setFirstName] = useState('');
   const [lastname, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  // const [response   ,setResponse] =useState({
-  //     email:null,
-  //     firstname:null,
-  //     lastname:null,
-  //     password:null
-  // });
-
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -31,6 +24,7 @@ function SignUp() {
       method: 'POST',
       url: '/auth/register',
       data,
+      content: 'multipart',
     })
       .then(value => {
         console.log(value);
@@ -125,23 +119,15 @@ function SignUp() {
           </button>
         </form>
         <p className="text-sm text-center text-l-secondary dark:text-d-secondary">
-          Already have an account?{' '}
+          Already have an account ?{' '}
           <Link
-            to="/login"
+            to="/auth/login"
             className="text-l-formText_Focus dark:text-d-formText_Focus hover:underline"
           >
             Log in
           </Link>
         </p>
       </div>
-      {/*{response && (*/}
-      {/*    <div>*/}
-      {/*        <h2>User Added:</h2>*/}
-      {/*        <p>ID: {response.firstname}</p>*/}
-      {/*        <p>Username: {response.lastname}</p>*/}
-      {/*        <p>Email: {response.email}</p>*/}
-      {/*    </div>*/}
-      {/*)}*/}
     </div>
   );
 }

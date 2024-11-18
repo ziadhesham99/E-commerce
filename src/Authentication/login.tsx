@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDarkMode } from '../store.tsx';
-import { makeApiCall } from '../makeApiCall.ts';
+import { makeApiCall } from '../makeApiCall.tsx';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -79,12 +79,21 @@ function Login() {
             </button>
           </form>
           <p className="text-sm text-center text-l-secondary dark:text-d-secondary">
-            Don't have an account?{' '}
+            Don't have an account ?{' '}
             <Link
-              to="/signup"
+              to="/auth/signup"
               className="text-l-formText_Focus dark:text-d-formText_Focus hover:underline"
             >
               Sign up
+            </Link>
+          </p>
+          <p className="text-sm text-center text-l-secondary dark:text-d-secondary">
+            can't remember the password ?{' '}
+            <Link
+              to="/auth/forgetpassword"
+              className="text-l-formText_Focus dark:text-d-formText_Focus hover:underline"
+            >
+              forget the password
             </Link>
           </p>
         </div>

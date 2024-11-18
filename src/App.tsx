@@ -2,13 +2,17 @@ import { Route, Routes } from 'react-router-dom';
 import Home from './Home/home';
 import Login from './Authentication/login.tsx';
 import SignUp from './Authentication/signup.tsx';
+import ForgetPassword from './Authentication/forgetPassword.tsx';
+import NotFoundPage from './NotFound/notFound.tsx';
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/signup" element={<SignUp />} />
+      <Route path="/auth/login" element={<Login />} />
+      <Route path="/auth/signup" element={<SignUp />} />
+      <Route path="/auth/forgetpassword" element={<ForgetPassword />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }
