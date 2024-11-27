@@ -1,15 +1,21 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useDarkMode } from '../store.tsx';
-import { makeApiCall } from '../makeApiCall.tsx';
+import { useDarkMode, useIdStore } from '../store';
+import { makeApiCall } from '../makeApiCall';
+import { useNavigate } from 'react-router-dom';
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
+  const [isLoading, setIsLoading] = useState(false);
+  const [passwordError, setPasswordError] = useState(false);
+  const navigate = useNavigate();
+  const setUserId = useIdStore(state => state.setUserId);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsLoading(true);
     const data = {
       email: email,
       password: password,
@@ -20,11 +26,18 @@ function Login() {
       url: '/auth/login',
       data,
     })
-      .then(value => {
-        console.log(value);
+      .then(res => {
+        setUserId(res.id);
+        navigate('/');
       })
       .catch(error => {
+        if (error.status === 400 || error.status === 404) {
+          setPasswordError(true);
+        }
         console.log(error);
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
   };
   return (
@@ -48,34 +61,59 @@ function Login() {
                 type="email"
                 id="email"
                 value={email}
-                onChange={e => setEmail(e.target.value)}
+                onChange={e => {
+                  setEmail(e.target.value);
+                  setPasswordError(false);
+                }}
                 required
-                className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                className={`w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus  ${passwordError ? 'border-red-600 dark:border-red-600' : ''}`}
                 placeholder="Enter your email"
               />
             </div>
-            <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-              >
-                Password
-              </label>
-              <input
-                type="password"
-                id="password"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                required
-                className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
-                placeholder="Enter your password"
-              />
+            <div className="max-w-md mx-auto bg-l-sbg dark:bg-d-sbg  rounded-lg">
+              <div>
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  Password
+                </label>
+                <input
+                  type="password"
+                  id="password"
+                  value={password}
+                  onChange={e => {
+                    setPassword(e.target.value);
+                    setPasswordError(false);
+                  }}
+                  required
+                  className={`w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus ${passwordError ? 'border-red-600 dark:border-red-600' : ''}`}
+                  placeholder="Enter your password"
+                />
+                {passwordError && (
+                  <p className="text-sm text-error dark:text-d-error mt-2">
+                    Incorrect email or password. Please try again.
+                  </p>
+                )}
+              </div>
             </div>
             <button
               type="submit"
-              className="w-full px-4 py-2 font-bold text-l-btnText dark:text-d-btnText bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none shadow-lg shadow-l-btnShadow dark:shadow-d-btnShadow"
+              disabled={isLoading}
+              className={`w-full px-4 py-2 text-white font-semibold rounded-lg shadow-md focus:outline-none ${
+                isLoading
+                  ? 'bg-l-btnHover dark:bg-d-btnHover cursor-not-allowed'
+                  : 'bg-l-btn dark:bg-d-btn hover:bg-l-btnHover dark:hover:bg-d-btnHover'
+              }`}
             >
-              Login
+              {isLoading ? (
+                <div className="flex items-center justify-center space-x-2">
+                  <span>Loading</span>
+                  <div className="w-4 h-4 border-2 border-l-btnText border-t-transparent rounded-full animate-spin"></div>
+                </div>
+              ) : (
+                'Login'
+              )}
             </button>
           </form>
           <p className="text-sm text-center text-l-secondary dark:text-d-secondary">

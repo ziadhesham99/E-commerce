@@ -95,4 +95,21 @@ export const useAccessToken = create<accessTokenState & AccessTokenAction>(
   }),
 );
 
+interface IdState {
+  userId: string | null;
+  setUserId: (id: string) => void;
+  clearUserId: () => void;
+}
+
+export const useIdStore = create<IdState>(set => ({
+  userId: Cookies.get('userId') || null, // Load the userId from cookies when initializing
+  setUserId: id => {
+    Cookies.set('userId', id, { expires: 7 }); // Store the id in cookies for 7 days
+    set({ userId: id });
+  },
+  clearUserId: () => {
+    Cookies.remove('userId'); // Remove the id from cookies
+    set({ userId: null });
+  },
+}));
 export const api = 'https://colt-outgoing-starfish.ngrok-free.app';
