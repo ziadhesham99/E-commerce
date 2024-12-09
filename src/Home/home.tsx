@@ -13,14 +13,16 @@ export default function Home() {
       className={`bg-l-pbg text-l-primary dark:text-d-primary dark:bg-d-pbg ${darkMode ? 'dark' : ''}`}
     >
       <DrawerMenu />
-      <div className={`grid`}>
-        <NavBar />
-        <CategoryNavbar />
-        <p>the id is{id}</p>
-        <ProductSlideShow name={'ziad'} />
 
-        <Footer />
+      <NavBar />
+      <CategoryNavbar />
+      <p>the id is{id}</p>
+
+      <div className={'relative'}>
+        <ProductSlideShow />
+        <ProductSlideShow />
       </div>
+      <Footer />
     </div>
   );
 }

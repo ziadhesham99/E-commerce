@@ -2,3 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Hide scrollbar for WebKit browsers (Chrome, Safari) */
+.no-scrollbar::-webkit-scrollbar {
+    display: none; /* Hide scrollbar */
+}
+
+/* Hide scrollbar for Firefox */
+.no-scrollbar {
+    scrollbar-width: none; /* Hide scrollbar */
+}

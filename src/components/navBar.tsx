@@ -16,7 +16,7 @@ export default function NavBar() {
 
   return (
     <nav
-      className={`flex gap-4 items-center sticky top-0 left-0 p-3 w-full bg-l-sbg dark:bg-d-sbg shadow-sm dark:shadow-d-pbg shadow-l-pbg/40`}
+      className={`flex gap-4 items-center sticky top-0 left-0 p-3 w-full bg-l-sbg dark:bg-d-sbg shadow-sm dark:shadow-d-pbg shadow-l-pbg/40 z-20`}
     >
       <button
         className={`text-3xl rounded-full p-1 ${showNavbar ? '' : 'hidden'}`}
