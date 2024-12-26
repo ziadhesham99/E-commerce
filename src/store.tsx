@@ -2,19 +2,15 @@ import { create } from 'zustand';
 import Cookies from 'js-cookie';
 import axios from 'axios';
 
-
 interface LanguageStore {
   language: string;
   setLanguage: (lang: string) => void;
 }
 
-export const useLanguageStore = create<LanguageStore>((set) => ({
-  language: 'en', // Default language
-  setLanguage: (lang) => set({ language: lang }),
+export const useLanguageStore = create<LanguageStore>(set => ({
+  language: Cookies.get('i18next'),
+  setLanguage: lang => set({ language: lang }),
 }));
-
-
-
 
 type darkMode = {
   isDarkMode: boolean;
@@ -126,4 +122,4 @@ export const useIdStore = create<IdState>(set => ({
     set({ userId: null });
   },
 }));
-export const api = 'https://colt-outgoing-starfish.ngrok-free.app';
+export const api = 'https://ecommerce-api-production-2520.up.railway.app';
