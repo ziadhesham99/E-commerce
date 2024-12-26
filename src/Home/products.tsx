@@ -1,6 +1,6 @@
-import React, { useRef } from 'react';
-import { FaChevronLeft, FaChevronRight } from 'react-icons/fa'; // Importing arrow icons from react-icons
-import { useDarkMode } from '../store.tsx';
+import React, {useRef,useEffect , useState} from 'react';
+// import { useDarkMode } from '../store.tsx';
+import { BsArrowLeftCircleFill, BsArrowRightCircleFill } from 'react-icons/bs';
 
 const products = [
   {
@@ -89,67 +89,100 @@ const products = [
   },
   {
     id: 15,
-    name: 'Product 5',
+    name: 'Product 1000',
     image: 'https://via.placeholder.com/150',
     price: '$59.99',
   },
 ];
 
+
+
+
 const ProductSlideShow = () => {
-  const slideShowRef = useRef(null);
-  const darkmode = useDarkMode(state => state.isDarkMode);
-  const scrollSlideShow = direction => {
-    const scrollAmount = 300; // Adjust scroll amount as needed
-    if (direction === 'next') {
-      slideShowRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    } else if (direction === 'prev') {
-      slideShowRef.current.scrollBy({
-        left: -scrollAmount,
-        behavior: 'smooth',
-      });
+  console.log('Component rendered');
+  const sliderRef = useRef(null);
+  const [itemDisplay , setItemDisplay] = useState(0);
+  const [screenWidth , setScreenWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const newWidth = window.innerWidth;
+      if (newWidth !== screenWidth) {
+        setScreenWidth(newWidth);
+      }
+    };
+    console.log('Resize effect triggered');
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [screenWidth]);
+
+  useEffect(() => {
+    if (sliderRef.current) {
+      let value = 0;
+      if (screenWidth > 990) {
+        value = sliderRef.current.getAttribute('item-display-d');
+      } else if (screenWidth > 700) {
+        value = sliderRef.current.getAttribute('item-display-t');
+      } else if (screenWidth > 280) {
+        value = sliderRef.current.getAttribute('item-display-m');
+      }
+      if (value !== itemDisplay) {
+        setItemDisplay(value);
+      }
     }
+    console.log('ScreenWidth effect triggered');
+  }, [screenWidth, itemDisplay]);
+  //const count = 0;
+  // const margin = 0;
+
+
+
+  // const dark mode = useDarkMode(state => state.isDarkMode);
+
+  const nextSlide = () => {
+   // setCurrentSlide((prev) => (prev === products.length - 1 ? prev : prev + 1));
   };
 
+  const prevSlide = () => {
+   // setCurrentSlide((prev) => (prev === 0 ? prev : prev - 1));
+  };
   return (
-    <div className={`relative `}>
-      <button
-        onClick={() => scrollSlideShow('prev')}
-        className="absolute left-0 top-1/2 transform -translate-y-1/2   p-2 rounded-full hover:bg-gray-200 transition"
-      >
-        <FaChevronLeft size={24} />
-      </button>
-      <button
-        onClick={() => scrollSlideShow('next')}
-        className="absolute right-0 top-1/2 transform -translate-y-1/2  p-2 rounded-full hover:bg-gray-200 transition"
-      >
-        <FaChevronRight size={24} />
-      </button>
+    <div className="relative flex justify-center items-center w-full h-96 overflow-hidden">
+      <BsArrowLeftCircleFill
+        onClick={prevSlide}
+        className="absolute w-[2rem] h-[2rem] hover:cursor-pointer left-1 z-20 "
+      />
+      <div item-display-d="4" item-display-t="3" item-display-m="1" ref={sliderRef}
+           className={`slider-container relative overflow-x-hidden h-44`}>
+        <div className={`slider-width absolute flex items-start justify-start left-0 top-0 transition ease-in-out`}>
+          {products.map((product)=> (<div
+                key={product.id}
+                className={` w-64 h-auto p-4 bg-d-sbg rounded-lg shadow-lg m-2
+                `}
 
-      <div
-        ref={slideShowRef}
-        className={`flex overflow-x-auto whitespace-nowrap py-4  no-scrollbar`}
-        style={{ scrollSnapType: 'x mandatory' }}
-      >
-        {products.map(product => (
-          <div
-            key={product.id}
-            className={`flex-none w-1/4 p-1.5`}
-            style={{ scrollSnapAlign: 'start' }}
-          >
-            <div
-              className={` rounded-lg shadow-lg p-4 bg-l-sbg dark:bg-d-sbg ${darkmode ? 'dark' : ''} `}
-            >
-              <img
-                src={product.image}
-                alt={product.name}
-                className="w-full h-32 object-cover rounded-md"
-              />
-              <h3 className="mt-2 text-lg font-semibold">{product.name}</h3>
-              <p className="text-lg">{product.price}</p>
-            </div>
-          </div>
-        ))}
+              >
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-40 object-cover rounded-t-lg"
+                />
+                <h3 className="mt-2 text-lg font-bold text-gray-800">
+                  {product.name}
+                </h3>
+                <p className="text-gray-600">{product.price}</p>
+              </div>
+            )
+          )}
+        </div>
+
       </div>
+
+      <BsArrowRightCircleFill
+        onClick={nextSlide}
+        className="absolute w-[2rem] h-[2rem] hover:cursor-pointer right-1 z-20 "
+      />
     </div>
   );
 };

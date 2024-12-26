@@ -9,22 +9,22 @@ function AuthDropdownMenu() {
   };
 
   return (
-    <div className="ml-auto  inline-block bg-inherit">
+    <div className=" items-center bg-inherit inline-block mx-1">
       <div
         onClick={toggleDropdown}
-        className="text-3xl rounded-full p-1 cursor-pointer  bg-inherit"
+        className="text-3xl p-1  cursor-pointer  bg-inherit hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none rounded-full transition  ease-in-out "
       >
         <CgProfile />
       </div>
       {isOpen && (
-        <ul className="block absolute z-10  p-1 bg-inherit shadow-md shadow-black/20">
+        <ul className="block absolute z-10 p-1 bg-inherit shadow-md shadow-black/20">
           <li>
-            <Link to={'/auth/login'} className={`p-1`}>
+            <Link to={'/auth/login'} className={`p-1 text-xl`}>
               Login
             </Link>
           </li>
           <li>
-            <Link to={'/auth/signup'} className={`p-1`}>
+            <Link to={'/auth/signup'} className={`p-1 text-xl`}>
               signup
             </Link>
           </li>

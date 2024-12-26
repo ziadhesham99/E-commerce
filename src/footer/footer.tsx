@@ -2,9 +2,9 @@ import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className="bg-l-sbg dark:bg-d-sbg text-l-primary dark:text-d-primary py-8">
-      <div className="max-w-screen-xl mx-auto px-6">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <footer className="bg-l-sbg dark:bg-d-sbg text-l-primary dark:text-d-primary py-8 w-full">
+      <div className="max-w-screen-xl mx-auto px-6 ">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 ">
           <div>
             <h3 className="text-xl font-semibold mb-4">About Us</h3>
             <p className="text-l-secondary dark:text-d-secondary text-sm">

@@ -2,6 +2,20 @@ import { create } from 'zustand';
 import Cookies from 'js-cookie';
 import axios from 'axios';
 
+
+interface LanguageStore {
+  language: string;
+  setLanguage: (lang: string) => void;
+}
+
+export const useLanguageStore = create<LanguageStore>((set) => ({
+  language: 'en', // Default language
+  setLanguage: (lang) => set({ language: lang }),
+}));
+
+
+
+
 type darkMode = {
   isDarkMode: boolean;
 };
