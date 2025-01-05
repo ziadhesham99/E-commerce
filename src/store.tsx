@@ -122,4 +122,4 @@ export const useIdStore = create<IdState>(set => ({
     set({ userId: null });
   },
 }));
-export const api = 'https://ecommerce-api-production-2520.up.railway.app';
+export const api = 'https://colt-outgoing-starfish.ngrok-free.app';

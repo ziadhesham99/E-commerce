@@ -2,29 +2,51 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDarkMode } from '../store.tsx';
 import { makeApiCall } from '../makeApiCall.tsx';
+import { FaArrowLeft } from 'react-icons/fa';
 
 function SignUp() {
+  const [phase , setPhase]= useState(0)
   const [firstname, setFirstName] = useState('');
   const [lastname, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
+  const [gender, setGender] = useState('');
+  const [address, setAddress] = useState('');
+  const [apartment, setApartment] = useState('');
+  const [floor, setFloor] = useState<number | undefined>();
+  const [details, setDetails] = useState('');
+  const [label, setLabel] = useState('');
+  const [birthDate] =useState("2025-01-05T16:17:15.536Z");
+  const [country] =useState("Egypt");
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
-
+  const labelText = ["Home","Work","Other"]
+  const [selectedLabel , setSelectedLabel] =useState("");
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = {
       email: email,
       firstname: firstname,
       lastname: lastname,
-      picture: '',
+      gender:gender,
+      phoneNumber:parseInt(phoneNumber),
       password: password,
+      confirmPassword:confirmPassword,
+      birthdate:birthDate,
+      country:country,
+      address:address,
+      apartment:apartment,
+      floor:floor,
+      details:details,
+      label:label,
     };
-
+console.log(data)
     makeApiCall({
       method: 'POST',
       url: '/auth/register',
       data,
-      content: 'multipart',
+
     })
       .then(value => {
         console.log(value);
@@ -38,86 +60,283 @@ function SignUp() {
     <div
       className={`flex items-center justify-center min-h-screen bg-l-pbg dark:bg-d-pbg ${darkMode ? 'dark' : ''}`}
     >
-      <div className="w-full max-w-md p-8 space-y-8 bg-l-sbg dark:bg-d-sbg rounded-lg shadow-lg">
-        <h2 className="text-2xl font-bold text-center text-l-primary dark:text-d-primary">
-          Sign Up
-        </h2>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label
-              htmlFor="First Name"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+      <div className="w-full max-w-md  p-8 m-2 space-y-8 bg-l-sbg dark:bg-d-sbg rounded-lg shadow-lg">
+        <div
+          className={`${phase == 0 ? '' : 'flex justify-center items-center w-full'} `}
+        >
+          {phase == 0 ? (
+            ''
+          ) : (
+            <button
+              className={`block text-sm font-medium text-l-btnText dark:text-d-primary mr-auto px-4 py-2 bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none shadow-lg shadow-l-btnShadow dark:shadow-d-btnShadow`}
+              onClick={() => setPhase(0)}
             >
-              First Name
-            </label>
-            <input
-              type="text"
-              id="firstname"
-              value={firstname}
-              onChange={e => setFirstName(e.target.value)}
-              required
-              className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
-              placeholder="Enter your FirstName"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="Last Name"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-            >
-              Last Name
-            </label>
-            <input
-              type="text"
-              id="lastname"
-              value={lastname}
-              onChange={e => setLastName(e.target.value)}
-              required
-              className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
-              placeholder="Enter your LastName"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-            >
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              required
-              className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
-              placeholder="Enter your email"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-            >
-              Password
-            </label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-              className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
-              placeholder="Enter your password"
-            />
-          </div>
-          <button
-            type="submit"
-            className="w-full px-4 py-2 font-bold text-l-btnText dark:text-d-btnText bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none shadow-lg shadow-l-btnShadow dark:shadow-d-btnShadow"
-          >
+              <FaArrowLeft />
+            </button>
+          )}
+          <h2 className="text-2xl font-bold text-center text-l-primary dark:text-d-primary mr-auto">
             Sign Up
-          </button>
+          </h2>
+        </div>
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {phase == 0 ? (
+            <>
+              <div className={`flex gap-2`}>
+                <div>
+                  <label
+                    htmlFor="firstname"
+                    className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                  >
+                    First Name
+                  </label>
+                  <input
+                    type="text"
+                    id="firstname"
+                    value={firstname}
+                    onChange={e => setFirstName(e.target.value)}
+                    required
+                    className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                    placeholder="Enter your FirstName"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="lastname"
+                    className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                  >
+                    Last Name
+                  </label>
+                  <input
+                    type="text"
+                    id="lastname"
+                    value={lastname}
+                    onChange={e => setLastName(e.target.value)}
+                    required
+                    className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                    placeholder="Enter your LastName"
+                  />
+                </div>
+              </div>
+              <div>
+                <label
+                  htmlFor="phoneNumber"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  Phone Number
+                </label>
+                <input
+                  type="phone"
+                  id="phoneNumber"
+                  maxLength={11}
+                  value={phoneNumber}
+                  onChange={e => setPhoneNumber(e.target.value)}
+                  required
+                  className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                  placeholder="Enter your Phone Number"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  required
+                  className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                  placeholder="Enter your email"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  Password
+                </label>
+                <input
+                  type="password"
+                  id="password"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  required
+                  className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                  placeholder="Enter your password"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="confirmPassword"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  Confirm Password
+                </label>
+                <input
+                  type="Password"
+                  id="confirmPassword"
+                  value={confirmPassword}
+                  onChange={e => setConfirmPassword(e.target.value)}
+                  required
+                  className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                  placeholder="Enter your confirmPassword"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-l-secondary dark:text-d-secondary">
+                  Gender
+                </label>
+                <div className="mt-2 flex space-x-4 text-l-secondary dark:text-d-secondary">
+                  <div>
+                    <input
+                      type="radio"
+                      id="male"
+                      name="gender"
+                      value="Male"
+                      onChange={e => setGender(e.target.value)}
+                      checked={gender === 'Male'}
+                      className={` accent-l-btn dark:accent-d-btn`}
+                    />
+                    <label htmlFor="male" className="ml-2 text-sm">
+                      Male
+                    </label>
+                  </div>
+                  <div>
+                    <input
+                      type="radio"
+                      id="female"
+                      name="gender"
+                      value="Female"
+                      onChange={e => setGender(e.target.value)}
+                      checked={gender === 'Female'}
+                      className={` accent-l-btn dark:accent-d-btn`}
+                    />
+                    <label htmlFor="female" className="ml-2 text-sm">
+                      Female
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <label
+                  htmlFor="address"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  Address
+                </label>
+                <input
+                  type="text"
+                  id="address"
+                  value={address}
+                  onChange={e => setAddress(e.target.value)}
+                  required
+                  className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                  placeholder="Enter your Address"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="apartment"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  Apartment
+                </label>
+                <input
+                  type="text"
+                  id="apartment"
+                  value={apartment}
+                  onChange={e => setApartment(e.target.value)}
+                  required
+                  className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                  placeholder="Enter your Apartment"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="floor"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  Floor
+                </label>
+                <input
+                  type="number"
+                  id="floor"
+                  value={floor}
+                  onChange={e => setFloor(parseInt(e.target.value, 10))}
+                  required
+                  className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                  placeholder="Enter your Floor"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="details"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  Details
+                </label>
+                <input
+                  type="text"
+                  id="details"
+                  value={details}
+                  onChange={e => setDetails(e.target.value)}
+                  required
+                  className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                  placeholder="Enter your Details"
+                />
+              </div>
+
+              <div className={``}>
+                <label
+                  htmlFor="Label"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  label
+                </label>
+                <div className={`flex w-full p-2 mt-1 justify-between`}>
+                  {labelText.map(e => {
+                    return (
+                      <div
+                        className={` dark:text-d-primary rounded-md  py-1.5 px-5 items-center cursor-pointer ${selectedLabel == e ? 'bg-l-pbg dark:bg-d-pbg text-l-primary' : 'bg-l-btn dark:bg-d-btn text-l-btnText '}`}
+                        onClick={() => {
+                          setSelectedLabel(e);
+                          setLabel(e);
+                        }}
+                      >
+                        {e}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </>
+          )}
+
+          {phase == 0 ? (
+            <button
+              type="button"
+              onClick={() => setPhase(1)}
+              className="w-full px-4 py-2 font-bold text-l-btnText dark:text-d-btnText bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none shadow-lg shadow-l-btnShadow dark:shadow-d-btnShadow"
+            >
+              Next
+            </button>
+          ) : (
+            <button
+              type="submit"
+              className="w-full px-4 py-2 font-bold text-l-btnText dark:text-d-btnText bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none shadow-lg shadow-l-btnShadow dark:shadow-d-btnShadow"
+            >
+              Sign Up
+            </button>
+          )}
         </form>
+
         <p className="text-sm text-center text-l-secondary dark:text-d-secondary">
           Already have an account ?{' '}
           <Link
