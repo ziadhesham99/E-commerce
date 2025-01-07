@@ -23,9 +23,10 @@ const getNewAccessToken = async () => {
       return data?.accessToken;
     })
     .catch(error => {
-      if (error.response?.data?.message == 'Token is invalid')
-        window.location.replace('/login');
-      else console.log(error);
+      if (error.response?.data?.message == 'Token is invalid'){
+        Cookies.remove('userId')
+        window.location.replace('/auth/login');
+      }      else console.log(error);
     });
 };
 
@@ -58,6 +59,7 @@ export const makeApiCall = async ({
     },
   })
     .then(res => {
+      console.log(res);
       if (res.data?.success) return res.data?.data;
       return res;
     })

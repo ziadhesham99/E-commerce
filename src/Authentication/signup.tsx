@@ -22,7 +22,11 @@ function SignUp() {
   const [country] =useState("Egypt");
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
   const labelText = ["Home","Work","Other"]
-  const [selectedLabel , setSelectedLabel] =useState("");
+  //const [selectedLabel , setSelectedLabel] =useState("");
+
+  const setValue = (setter) => (event) => setter(event.target.value)
+
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = {
@@ -94,7 +98,7 @@ console.log(data)
                     type="text"
                     id="firstname"
                     value={firstname}
-                    onChange={e => setFirstName(e.target.value)}
+                    onChange={setValue(setFirstName)}
                     required
                     className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                     placeholder="Enter your FirstName"
@@ -111,7 +115,7 @@ console.log(data)
                     type="text"
                     id="lastname"
                     value={lastname}
-                    onChange={e => setLastName(e.target.value)}
+                    onChange={setValue(setLastName)}
                     required
                     className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                     placeholder="Enter your LastName"
