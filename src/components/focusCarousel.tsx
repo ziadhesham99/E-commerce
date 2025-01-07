@@ -5,18 +5,18 @@ export default function FocusCarousel() {
   const images = [
     {
       id: 0,
-      large: "https://f.nooncdn.com/mpcms/EN0003/assets/fef9926e-c8fe-4b27-9e98-aa273031eb98.png?format=avif",
-      small: "https://f.nooncdn.com/mpcms/EN0003/assets/a9c5a3e8-71b3-473b-9563-18dec4993081.png?format=avif",
+      large: "https://i.postimg.cc/jjTg8pJ6/Test-Back-Ground-1440-X-300.avif",
+      small: "https://i.postimg.cc/9QhKSR6q/Test-Back-Ground-706-X-320.avif",
     },
     {
       id: 1,
-      large: "https://f.nooncdn.com/mpcms/EN0003/assets/e17aa06d-6583-4c09-aab9-9d849d87da83.png?format=avif",
-      small: "https://f.nooncdn.com/mpcms/EN0003/assets/a9c5a3e8-71b3-473b-9563-18dec4993081.png?format=avif",
+      large: "https://i.postimg.cc/jjTg8pJ6/Test-Back-Ground-1440-X-300.avif",
+      small: "https://i.postimg.cc/9QhKSR6q/Test-Back-Ground-706-X-320.avif",
     },
     {
       id: 2,
-      large: "https://f.nooncdn.com/mpcms/EN0003/assets/8e4a8c8b-6d92-40d9-9f2f-369e013243d0.png?format=avif",
-      small: "https://f.nooncdn.com/mpcms/EN0003/assets/a9c5a3e8-71b3-473b-9563-18dec4993081.png?format=avif",
+      large: "https://i.postimg.cc/jjTg8pJ6/Test-Back-Ground-1440-X-300.avif",
+      small: "https://i.postimg.cc/9QhKSR6q/Test-Back-Ground-706-X-320.avif",
     },
   ];
 

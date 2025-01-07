@@ -13,17 +13,16 @@ export default {
       colors: {
         error:'#dc2626',//red-600
         l: {
-          pbg: '#f0f9ff', // sky-50
-          sbg:'#90cdf4', // sky-200
-          primary: '#0c4a6e',// sky-900
-          secondary: '#0369a1',// sky-700
-          btn: '#0284c7', // sky-600
-          btnHover: '#0369a1', // sky-700
-          btnShadow: '#7dd3fc', // sky-400
-          btnText: '#f0f9ff', // sky-50
-          formBorder: '#7dd3fc', // sky-300
-          formText_Focus:'#0ea5e9',//sky-500
-
+          pbg: '#e0f2fe', // sky-100
+          sbg: '#63b3ed', // sky-300
+          primary: '#003954', // sky-800
+          secondary: '#075985', // sky-600
+          btn: '#0369a1', // sky-700
+          btnHover: '#0284c7', // sky-500
+          btnShadow: '#38bdf8', // sky-400
+          btnText: '#e0f2fe', // sky-100
+          formBorder: '#38bdf8', // sky-400
+          formText_Focus: '#0284c7', // sky-500
         },
         d: {
           pbg: '#1c1917', // stone-900
