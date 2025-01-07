@@ -1,85 +1,53 @@
-import { useState, useEffect, useRef } from "react";
-import { BsArrowLeftCircleFill, BsArrowRightCircleFill } from "react-icons/bs";
+import Carousel from "react-multi-carousel";
+import "react-multi-carousel/lib/styles.css";
 
 export default function FocusCarousel() {
   const images = [
-    { src: "https://www.cronyxdigital.com/hubfs/Blog%20Images/Cronyx%20blog%20post%20images%20-%202.png", id: 0 },
-    { src: "https://picsum.photos/seed/picsum/200/300", id: 1 },
-    { src: "https://picsum.photos/200/300?grayscale", id: 2 },
+    {
+      id: 0,
+      large: "https://f.nooncdn.com/mpcms/EN0003/assets/fef9926e-c8fe-4b27-9e98-aa273031eb98.png?format=avif",
+      small: "https://f.nooncdn.com/mpcms/EN0003/assets/a9c5a3e8-71b3-473b-9563-18dec4993081.png?format=avif",
+    },
+    {
+      id: 1,
+      large: "https://f.nooncdn.com/mpcms/EN0003/assets/e17aa06d-6583-4c09-aab9-9d849d87da83.png?format=avif",
+      small: "https://f.nooncdn.com/mpcms/EN0003/assets/a9c5a3e8-71b3-473b-9563-18dec4993081.png?format=avif",
+    },
+    {
+      id: 2,
+      large: "https://f.nooncdn.com/mpcms/EN0003/assets/8e4a8c8b-6d92-40d9-9f2f-369e013243d0.png?format=avif",
+      small: "https://f.nooncdn.com/mpcms/EN0003/assets/a9c5a3e8-71b3-473b-9563-18dec4993081.png?format=avif",
+    },
   ];
 
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const sliderRef = useRef<HTMLDivElement | null>(null);
-  const touchStartRef = useRef<number | null>(null); // To track the start position of the touch
+ return (
+   <Carousel
+     responsive={{
+       superLargeDesktop: { breakpoint: { max: 4000, min: 1921 }, items: 1 },
+       desktop: { breakpoint: { max: 1920, min: 1024 }, items: 1 },
+       tablet: { breakpoint: { max: 1024, min: 640 }, items: 1 },
+       mobile: { breakpoint: { max: 640, min: 0 }, items: 1 },
+     }}
+     autoPlay
+     autoPlaySpeed={3000}
+     infinite
+     arrows
+     className={`py-4 mt-5 w-11/12 sm:w-5/6 mx-auto h-auto z-10  md:aspect-w-24 md:aspect-h-5 `}
+   >
 
-  // Slideshow interval logic
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-    }, 8000);
-
-    return () => clearInterval(interval); // Cleanup interval on component unmount
-  }, [images.length]);
-
-  // Manual slide navigation
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === images.length - 1 ? 0 : prev + 1));
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? images.length - 1 : prev - 1));
-  };
-
-  // Handle touch start event to track the initial touch position
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartRef.current = e.touches[0].clientX;
-  };
-
-  // Handle touch move event to calculate the swipe distance
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (touchStartRef.current !== null) {
-      const touchEnd = e.touches[0].clientX;
-      const moveDistance = touchStartRef.current - touchEnd;
-
-      if (moveDistance > 50) {
-        nextSlide(); // Swipe left to right (next slide)
-        touchStartRef.current = null; // Reset the touch position after moving
-      } else if (moveDistance < -50) {
-        prevSlide(); // Swipe right to left (previous slide)
-        touchStartRef.current = null; // Reset the touch position after moving
-      }
-    }
-  };
-
-  return (
-    <div className="relative flex justify-center items-center overflow-hidden w-full h-[50vh] sm:h-[60vh] md:h-[60vh] lg:h-[80vh] "
-         onTouchStart={handleTouchStart}
-         onTouchMove={handleTouchMove}
-    >
-      <BsArrowLeftCircleFill
-        onClick={prevSlide}
-        className="absolute w-[2rem] h-[2rem] hover:cursor-pointer left-1 z-20"
-      />
-      <div
-        ref={sliderRef}
-        className="relative w-full h-full flex transition-transform duration-700 ease-in-out"
-        style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-      >
-        {images.map((image) => (
-          <img
-            key={image.id}
-            src={image.src}
-            alt={`Slide ${image.id}`}
-            className="w-full h-full object-fill flex-shrink-0"
-          />
-        ))}
-      </div>
-
-      {/* Right Navigation Button */}
-      <BsArrowRightCircleFill
-        onClick={nextSlide}
-        className="absolute w-[2rem] h-[2rem] hover:cursor-pointer right-1 z-20"
-      />
-    </div>
-  );
+       {images.map(image => (
+           <picture key={image.id}>
+             <source
+               media="(max-width: 640px)"
+               srcSet={image.small}
+             />
+             <img
+               src={image.large}
+               alt={`Slide ${image.id}`}
+               className="object-cover w-full h-full rounded-lg"
+             />
+           </picture>
+         ))}
+   </Carousel>
+ );
 }

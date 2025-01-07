@@ -18,7 +18,7 @@ function SignUp() {
   const [floor, setFloor] = useState<number | undefined>();
   const [details, setDetails] = useState('');
   const [label, setLabel] = useState('');
-  const [birthDate] =useState("2025-01-05T16:17:15.536Z");
+  const [birthDate ,setBirthDate] =useState("");
   const [country] =useState("Egypt");
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
   const labelText = ["Home","Work","Other"]
@@ -30,10 +30,10 @@ function SignUp() {
       firstname: firstname,
       lastname: lastname,
       gender:gender,
-      phoneNumber:parseInt(phoneNumber),
+      phoneNumber:phoneNumber,
       password: password,
       confirmPassword:confirmPassword,
-      birthdate:birthDate,
+      birthdate:new Date(birthDate).toISOString(),
       country:country,
       address:address,
       apartment:apartment,
@@ -68,6 +68,7 @@ console.log(data)
             ''
           ) : (
             <button
+              type="button"
               className={`block text-sm font-medium text-l-btnText dark:text-d-primary mr-auto px-4 py-2 bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none shadow-lg shadow-l-btnShadow dark:shadow-d-btnShadow`}
               onClick={() => setPhase(0)}
             >
@@ -125,9 +126,9 @@ console.log(data)
                   Phone Number
                 </label>
                 <input
-                  type="phone"
+                  type="tel"
                   id="phoneNumber"
-                  maxLength={11}
+                  maxLength={14}
                   value={phoneNumber}
                   onChange={e => setPhoneNumber(e.target.value)}
                   required
@@ -226,6 +227,23 @@ console.log(data)
             <>
               <div>
                 <label
+                  htmlFor="birthDate"
+                  className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+                >
+                  birthDate
+                </label>
+                <input
+                  type="date"
+                  id="birthDate"
+                  value={birthDate}
+                  onChange={e => setBirthDate(e.target.value)}
+                  required
+                  className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
+                  placeholder="Enter your BirthDate"
+                />
+              </div>
+              <div>
+                <label
                   htmlFor="address"
                   className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
                 >
@@ -293,28 +311,34 @@ console.log(data)
                 />
               </div>
 
-              <div className={``}>
+              <div>
                 <label
                   htmlFor="Label"
                   className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
                 >
                   label
                 </label>
-                <div className={`flex w-full p-2 mt-1 justify-between`}>
-                  {labelText.map(e => {
-                    return (
-                      <div
-                        className={` dark:text-d-primary rounded-md  py-1.5 px-5 items-center cursor-pointer ${selectedLabel == e ? 'bg-l-pbg dark:bg-d-pbg text-l-primary' : 'bg-l-btn dark:bg-d-btn text-l-btnText '}`}
-                        onClick={() => {
-                          setSelectedLabel(e);
-                          setLabel(e);
-                        }}
-                      >
+
+                <div className="mt-2 flex space-x-4 text-l-secondary dark:text-d-secondary">
+                  {labelText.map((e)=>(
+                    <div>
+                      <input
+                        type="radio"
+                        id={e}
+                        value={e}
+                        onChange={e=> setLabel(e.target.value)}
+                        checked={label === e }
+                        className={`accent-l-btn dark:accent-d-btn`}
+                      />
+                      <label htmlFor="male" className="ml-2 text-sm">
                         {e}
-                      </div>
-                    );
-                  })}
+                      </label>
+                    </div>
+                  ))}
+
                 </div>
+
+
               </div>
             </>
           )}
@@ -322,7 +346,10 @@ console.log(data)
           {phase == 0 ? (
             <button
               type="button"
-              onClick={() => setPhase(1)}
+              onClick={(e) => {
+                setPhase(1);
+                e.preventDefault();
+              }}
               className="w-full px-4 py-2 font-bold text-l-btnText dark:text-d-btnText bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none shadow-lg shadow-l-btnShadow dark:shadow-d-btnShadow"
             >
               Next
