@@ -8,33 +8,33 @@ import { Box } from '@mui/material';
 
 export default function ToggleDarkMode() {
   const { mode, setMode } = useColorScheme();
-  const darkMode: boolean = useDarkMode((state) => state.isDarkMode);
-  const toggleDarkMode = useDarkMode((state) => state.toggleDarkMode);
+  const darkMode: boolean = useDarkMode(state => state.isDarkMode);
+  const toggleDarkMode = useDarkMode(state => state.toggleDarkMode);
 
   if (darkMode) {
     setMode('dark');
   } else {
     setMode('light');
   }
-const radioColor = darkMode?"#1c1917":"#f0f9ff";
+  const radioColor = darkMode ? '#1c1917' : '#f0f9ff';
   return (
-    <Box className ={`p-1.5`}
+    <Box
+      className={`p-1.5`}
       sx={{
-        display:'grid',
+        display: 'grid',
         width: '100%',
         alignItems: 'center',
         borderRadius: 1,
       }}
     >
-      <div className={`text-xl`}>Theme</div>
+      <div className={`text-xl select-none`}>Theme</div>
       <FormControl>
-
         <RadioGroup
           aria-labelledby="demo-theme-toggle"
           name="theme-toggle"
           row
           value={mode}
-          onChange={(event) => {
+          onChange={event => {
             setMode(event.target.value as 'light' | 'dark');
             toggleDarkMode(mode === 'dark');
           }}
@@ -45,7 +45,7 @@ const radioColor = darkMode?"#1c1917":"#f0f9ff";
             control={
               <Radio
                 sx={{
-                  color:radioColor,
+                  color: radioColor,
                   '&.Mui-checked': {
                     color: radioColor,
                   },

@@ -7,10 +7,15 @@ import NotFoundPage from './NotFound/notFound.tsx';
 import ProfilePage from './profile/profile.tsx';
 import ChangePassword from './Authentication/changePassword.tsx';
 import Cart from './Cart/cart.tsx';
+import Product from './Product/product.tsx';
+import AdminPanel from './Management/adminPanel.tsx';
+import Users from './Management/List/users.tsx';
+import Sales from './Management/List/sales.tsx';
+import Products from './Management/List/products.tsx';
+import Orders from './Management/List/orders.tsx';
 //import VerifyAccount from './Authentication/verification.tsx';
 
 function App() {
-
   return (
     <div>
       <Routes>
@@ -22,6 +27,13 @@ function App() {
         {/*<Route path="/verifyaccount" element={<VerifyAccount />} />*/}
         <Route path="/auth/forgetpassword" element={<ForgetPassword />} />
         <Route path="/auth/changepassword" element={<ChangePassword />} />
+        <Route path="/product" element={<Product />} />
+        <Route path="/adminPanel" element={<AdminPanel />}>
+          <Route path="users" element={<Users />} />
+          <Route path="products" element={<Products />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="sales" element={<Sales />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </div>

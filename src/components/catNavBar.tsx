@@ -3,19 +3,16 @@ import { useState } from 'react';
 import { makeApiCall } from '../makeApiCall.tsx';
 import { useEffect } from 'react';
 
-
 const CategoryNavbar = () => {
   //const [activeCategory, setActiveCategory] = useState<string>('');
-  const  [categories , setCategories] = useState([]);
+  const [categories, setCategories] = useState([]);
   useEffect(() => {
-    makeApiCall(
-      {
-        method: "GET",
-        url: "/categories"
-      }
-    ).then((res) =>{setCategories(res)})
-
-
+    makeApiCall({
+      method: 'GET',
+      url: '/categories',
+    }).then(res => {
+      setCategories(res);
+    });
   }, []);
   return (
     <nav
@@ -25,7 +22,7 @@ const CategoryNavbar = () => {
         return (
           <div
             key={i}
-            className={`flex whitespace-nowrap bg-l-sbg h-9 px-2 md:my-1.5 lg:my-1 dark:bg-d-sbg rounded-lg md:px-2 md:py-1 justify-center items-center `}
+            className={`flex whitespace-nowrap bg-l-sbg h-9 px-2 md:my-1.5 lg:my-1 dark:bg-d-sbg rounded-lg md:px-2 md:py-1 justify-center items-center`}
           >
             {e.name}
           </div>
