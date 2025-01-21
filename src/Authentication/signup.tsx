@@ -5,7 +5,7 @@ import { makeApiCall } from '../makeApiCall.tsx';
 import { FaArrowLeft } from 'react-icons/fa';
 
 function SignUp() {
-  const [phase , setPhase]= useState(0)
+  const [phase, setPhase] = useState(0);
   const [firstname, setFirstName] = useState('');
   const [lastname, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -18,14 +18,13 @@ function SignUp() {
   const [floor, setFloor] = useState<number | undefined>();
   const [details, setDetails] = useState('');
   const [label, setLabel] = useState('');
-  const [birthDate ,setBirthDate] =useState("");
-  const [country] =useState("Egypt");
+  const [birthDate, setBirthDate] = useState('');
+  const [country] = useState('Egypt');
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
-  const labelText = ["Home","Work","Other"]
+  const labelText = ['Home', 'Work', 'Other'];
   //const [selectedLabel , setSelectedLabel] =useState("");
 
-  const setValue = (setter) => (event) => setter(event.target.value)
-
+  const setValue = setter => event => setter(event.target.value);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -33,24 +32,23 @@ function SignUp() {
       email: email,
       firstname: firstname,
       lastname: lastname,
-      gender:gender,
-      phoneNumber:phoneNumber,
+      gender: gender,
+      phoneNumber: phoneNumber,
       password: password,
-      confirmPassword:confirmPassword,
-      birthdate:new Date(birthDate).toISOString(),
-      country:country,
-      address:address,
-      apartment:apartment,
-      floor:floor,
-      details:details,
-      label:label,
+      confirmPassword: confirmPassword,
+      birthdate: new Date(birthDate).toISOString(),
+      country: country,
+      address: address,
+      apartment: apartment,
+      floor: floor,
+      details: details,
+      label: label,
     };
-console.log(data)
+    console.log(data);
     makeApiCall({
       method: 'POST',
       url: '/auth/register',
       data,
-
     })
       .then(value => {
         console.log(value);
@@ -134,7 +132,7 @@ console.log(data)
                   id="phoneNumber"
                   maxLength={14}
                   value={phoneNumber}
-                  onChange={e => setPhoneNumber(e.target.value)}
+                  onChange={setValue(setPhoneNumber)}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your Phone Number"
@@ -151,7 +149,7 @@ console.log(data)
                   type="email"
                   id="email"
                   value={email}
-                  onChange={e => setEmail(e.target.value)}
+                  onChange={setValue(setEmail)}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your email"
@@ -168,7 +166,7 @@ console.log(data)
                   type="password"
                   id="password"
                   value={password}
-                  onChange={e => setPassword(e.target.value)}
+                  onChange={setValue(setPassword)}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your password"
@@ -185,7 +183,7 @@ console.log(data)
                   type="Password"
                   id="confirmPassword"
                   value={confirmPassword}
-                  onChange={e => setConfirmPassword(e.target.value)}
+                  onChange={setValue(setConfirmPassword)}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your confirmPassword"
@@ -202,7 +200,7 @@ console.log(data)
                       id="male"
                       name="gender"
                       value="Male"
-                      onChange={e => setGender(e.target.value)}
+                      onChange={setValue(setGender)}
                       checked={gender === 'Male'}
                       className={` accent-l-btn dark:accent-d-btn`}
                     />
@@ -216,7 +214,7 @@ console.log(data)
                       id="female"
                       name="gender"
                       value="Female"
-                      onChange={e => setGender(e.target.value)}
+                      onChange={setValue(setGender)}
                       checked={gender === 'Female'}
                       className={` accent-l-btn dark:accent-d-btn`}
                     />
@@ -240,7 +238,7 @@ console.log(data)
                   type="date"
                   id="birthDate"
                   value={birthDate}
-                  onChange={e => setBirthDate(e.target.value)}
+                  onChange={setValue(setBirthDate)}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your BirthDate"
@@ -257,7 +255,7 @@ console.log(data)
                   type="text"
                   id="address"
                   value={address}
-                  onChange={e => setAddress(e.target.value)}
+                  onChange={setValue(setAddress)}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your Address"
@@ -274,7 +272,7 @@ console.log(data)
                   type="text"
                   id="apartment"
                   value={apartment}
-                  onChange={e => setApartment(e.target.value)}
+                  onChange={setValue(setApartment)}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your Apartment"
@@ -308,7 +306,7 @@ console.log(data)
                   type="text"
                   id="details"
                   value={details}
-                  onChange={e => setDetails(e.target.value)}
+                  onChange={setValue(setDetails)}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your Details"
@@ -324,14 +322,14 @@ console.log(data)
                 </label>
 
                 <div className="mt-2 flex space-x-4 text-l-secondary dark:text-d-secondary">
-                  {labelText.map((e)=>(
+                  {labelText.map(e => (
                     <div>
                       <input
                         type="radio"
                         id={e}
                         value={e}
-                        onChange={e=> setLabel(e.target.value)}
-                        checked={label === e }
+                        onChange={setValue(setLabel)}
+                        checked={label === e}
                         className={`accent-l-btn dark:accent-d-btn`}
                       />
                       <label htmlFor="male" className="ml-2 text-sm">
@@ -339,10 +337,7 @@ console.log(data)
                       </label>
                     </div>
                   ))}
-
                 </div>
-
-
               </div>
             </>
           )}
@@ -350,7 +345,7 @@ console.log(data)
           {phase == 0 ? (
             <button
               type="button"
-              onClick={(e) => {
+              onClick={e => {
                 setPhase(1);
                 e.preventDefault();
               }}
