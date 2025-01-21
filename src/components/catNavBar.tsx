@@ -1,7 +1,7 @@
-import { useState } from 'react';
+ import { useState } from 'react';
 
-import { makeApiCall } from '../makeApiCall.tsx';
-import { useEffect } from 'react';
+ import { makeApiCall } from '../makeApiCall.tsx';
+ import { useEffect } from 'react';
 
 const CategoryNavbar = () => {
   //const [activeCategory, setActiveCategory] = useState<string>('');
@@ -14,6 +14,9 @@ const CategoryNavbar = () => {
       setCategories(res);
     });
   }, []);
+   const  [categories , setCategories] = useState([]);
+ 
+   }, []);
   return (
     <nav
       className={`flex md:p-1 gap-2 overflow-x-scroll p-1  scrollbar-thin scrollbar-thumb-l-sbg scrollbar-track-l-pbg dark:scrollbar-thumb-d-sbg dark:scrollbar-track-d-pbg`}
