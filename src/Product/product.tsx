@@ -25,6 +25,7 @@ export default function Product() {
         <div className={`flex flex-row justify-end`}>
           <div className={`mr-0 `}>
             <img
+              alt="test"
               src="https://ae-pic-a1.aliexpress-media.com/kf/S65c9c4a722e3446480d1b10529e0d293f.jpg_960x960q75.jpg_.avif"
               className="h-[400px] w-[400px] object-cover rounded-lg"
             />
@@ -33,22 +34,27 @@ export default function Product() {
           <div className={`m-0`}>
             <div className={`w-[80%] justify-center`}>
               <img
+                alt="test"
                 src="https://ae-pic-a1.aliexpress-media.com/kf/S65c9c4a722e3446480d1b10529e0d293f.jpg_960x960q75.jpg_.avif"
                 className="h-20 w-20 object-cover rounded-lg "
               />
               <img
+                alt="test"
                 src="https://ae-pic-a1.aliexpress-media.com/kf/S65c9c4a722e3446480d1b10529e0d293f.jpg_960x960q75.jpg_.avif"
                 className="h-20 w-20 object-cover rounded-lg"
               />
               <img
+                alt="test"
                 src="https://ae-pic-a1.aliexpress-media.com/kf/S65c9c4a722e3446480d1b10529e0d293f.jpg_960x960q75.jpg_.avif"
                 className="h-20 w-20 object-cover rounded-lg"
               />
               <img
+                alt="test"
                 src="https://ae-pic-a1.aliexpress-media.com/kf/S65c9c4a722e3446480d1b10529e0d293f.jpg_960x960q75.jpg_.avif"
                 className="h-20 w-20 object-cover rounded-lg"
               />
               <img
+                alt="test"
                 src="https://ae-pic-a1.aliexpress-media.com/kf/S65c9c4a722e3446480d1b10529e0d293f.jpg_960x960q75.jpg_.avif"
                 className="h-20 w-20 object-cover rounded-lg"
               />
