@@ -149,7 +149,7 @@ export default function Product() {
               </div>
             )}
             {/* Render original images */}
-            <div className="flex flex-col justify-around mb-0 -ml-6 h-[300px] sm:h-[350px] md:h-[400px] lg:h-[400px] xl:h-[400px] 2xl:h-[400px] overflow-y-auto">
+            <div className="flex flex-col scrollbar-thin scrollbar-thumb-l-sbg scrollbar-track-l-pbg dark:scrollbar-thumb-d-sbg dark:scrollbar-track-d-pbg justify-around mb-0 -ml-6 h-[300px] sm:h-[350px] md:h-[400px] lg:h-[400px] xl:h-[400px] 2xl:h-[400px] overflow-y-auto">
               {imageSrcs.map((imageSrc, index) => (
                 <ImageHoverProject
                   key={index}
