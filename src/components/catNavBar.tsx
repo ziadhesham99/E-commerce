@@ -1,7 +1,5 @@
-import { useState } from 'react';
-
+import { useEffect, useState } from 'react';
 import { makeApiCall } from '../makeApiCall.tsx';
-import { useEffect } from 'react';
 
 const CategoryNavbar = () => {
   //const [activeCategory, setActiveCategory] = useState<string>('');
@@ -21,12 +19,12 @@ const CategoryNavbar = () => {
     >
       {categories.map((e, i) => {
         return (
-          <div
+          <button
             key={i}
-            className={`flex whitespace-nowrap bg-l-sbg h-9 px-2 md:my-1.5 lg:my-1 dark:bg-d-sbg rounded-lg md:px-2 md:py-1 justify-center items-center`}
+            className={`flex whitespace-nowrap bg-l-sbg h-9 px-2 md:my-1.5 lg:my-1 dark:bg-d-sbg rounded-lg md:px-2 md:py-1 justify-center items-center select-none transform transition-transform duration-300 hover:scale-105 hover:shadow-md`}
           >
             {e.name}
-          </div>
+          </button>
         );
       })}
     </nav>
