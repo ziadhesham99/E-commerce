@@ -44,7 +44,7 @@ function SignUp() {
       details: details,
       label: label,
     };
-
+    console.log(data);
     makeApiCall({
       method: 'POST',
       url: '/auth/register',

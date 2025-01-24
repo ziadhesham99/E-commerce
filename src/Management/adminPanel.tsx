@@ -7,7 +7,7 @@ export default function AdminPanel() {
   const [active, setActive] = useState('Users');
   return (
     <div
-      className={`text-sm sm:text-md bg-l-pbg text-l-primary dark:text-d-primary dark:bg-d-pbg ${darkMode ? 'dark' : ''}`}
+      className={`min-h-screen text-sm sm:text-md bg-l-pbg text-l-primary dark:text-d-primary dark:bg-d-pbg ${darkMode ? 'dark' : ''}`}
     >
       <nav
         className={`flex p-2 bg-l-sbg dark:bg-d-sbg border-b-[0.5px] border-b-d-pbg/50`}
