@@ -13,6 +13,7 @@ import Users from './Management/List/users.tsx';
 import Sales from './Management/List/sales.tsx';
 import Products from './Management/List/products.tsx';
 import Orders from './Management/List/orders.tsx';
+import AddRemove from './Management/List/add_remove.tsx';
 //import VerifyAccount from './Authentication/verification.tsx';
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
           <Route path="orders" element={<Orders />} />
           <Route path="sales" element={<Sales />} />
         </Route>
+        <Route path="/adminPanel/add_remove" element={<AddRemove />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </div>

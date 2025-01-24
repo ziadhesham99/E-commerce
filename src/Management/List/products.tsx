@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { makeApiCall } from '../../makeApiCall.tsx';
+import { Link } from 'react-router-dom';
 
 export default function Products() {
   const [products, setProducts] = useState([]);
@@ -45,7 +46,7 @@ export default function Products() {
             <p className="font-bold border-r-2 w-2/5 border-r-white px-1 overflow-hidden">
               ID
             </p>
-            <p className="font-bold w-1/6 overflow-hidden border-r-2 w-2/5 border-r-white">
+            <p className="font-bold w-1/6 overflow-hidden border-r-2  border-r-white">
               Quantity
             </p>
             <p className="font-bold w-1/6 overflow-hidden">Price</p>
@@ -63,7 +64,7 @@ export default function Products() {
               <p className="font-bold border-r-2 w-2/5 border-r-white px-1 overflow-hidden">
                 {product.id}
               </p>
-              <p className="font-bold w-1/6 overflow-hidden border-r-2 w-2/5 border-r-white">
+              <p className="font-bold w-1/6 overflow-hidden border-r-2 border-r-white">
                 {product.quantity}
               </p>
               <p className="font-bold w-1/6 overflow-hidden">{product.price}</p>
@@ -94,6 +95,26 @@ export default function Products() {
           >
             &gt;
           </button>
+        </div>
+        <div className={`absolute right-0 bottom-0 grid`}>
+          <Link
+            to="/adminPanel/add_remove?action=addCategory"
+            className={` bg-green-800 hover:bg-green-500 rounded-md p-2 m-2`}
+          >
+            Add Category
+          </Link>
+          <Link
+            to="/adminPanel/add_remove?action=removeCategory"
+            className={` bg-red-800 hover:bg-red-500 rounded-md p-2 m-2`}
+          >
+            Remove Category
+          </Link>
+          <Link
+            to="/adminPanel/add_remove?action=addProduct"
+            className={` bottom-0 bg-green-800 hover:bg-green-500 rounded-md p-2 m-2`}
+          >
+            Add Product
+          </Link>
         </div>
       </div>
     </div>
