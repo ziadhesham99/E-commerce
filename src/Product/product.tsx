@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import NavBar from '../components/navBar.tsx';
 import Footer from '../footer/footer.tsx';
 import { FaTrashAlt } from 'react-icons/fa';
+import ProductSlideShow from '../Home/productsCarousel.tsx';
 
 // ImageHoverProject component
 const ImageHoverProject: React.FC<{
@@ -162,13 +163,13 @@ export default function Product() {
         </div>
       </div>
 
-      <h2 className="text-2xl font-bold mb-4 text-l-primary mx-[10%]">
+      <h2 className="text-2xl font-bold mb-4 text-l-primary dark:text-d-primary mx-[10%]">
         Your Cart
       </h2>
       {products.map(product => (
         <button
           onClick={() => addToCart(product)}
-          className="mt-3 bg-l-btn hover:bg-l-btnHover text-l-primary px-4
+          className="mt-3 bg-l-btn dark:bg-d-btn hover:dark:bg-d-btnHover hover:bg-l-btnHover text-l-primary px-4
                                 py-2 text-xl rounded-lg flex items-center gap-2
                                 transition-colors mx-[10%]"
         >
@@ -188,7 +189,9 @@ export default function Product() {
           />
           <div className="flex flex-col">
             <h3 className="text-lg font-semibold">{item.name}</h3>
-            <p className="text-l-primary font-semibold">${item.price}</p>
+            <p className="text-l-primary dark:text-d-primary font-semibold">
+              ${item.price}
+            </p>
             <div className="flex items-center gap-2 mt-2">
               <button
                 onClick={() => updateQuantity(item.id, item.quantity - 1)}
@@ -210,13 +213,18 @@ export default function Product() {
             onClick={() => removeFromCart(item.id)}
             className="text-l-primary"
           >
-            <FaTrashAlt size={20} />
+            <FaTrashAlt
+              size={20}
+              className={`dark:bg-d-secondary rounded p-3/4`}
+            />
           </button>
         </div>
       ))}
       <div className="flex justify-between items-center mt-6 mx-[10%]">
-        <h3 className="text-xl font-bold text-l-primary">Total:</h3>
-        <span className="text-xl font-bold text-l-primary">
+        <h3 className="text-xl font-bold text-l-primary dark:text-d-primary">
+          Total:
+        </h3>
+        <span className="text-xl font-bold text-l-primary dark:text-d-primary">
           ${total.toFixed(2)}
         </span>
       </div>
@@ -228,6 +236,9 @@ export default function Product() {
           Submit
         </button>
       ))}
+
+      <h2 className={`text-3xl my-2 mx-[10%]`}>Recommended</h2>
+      <ProductSlideShow />
 
       <Footer />
     </div>

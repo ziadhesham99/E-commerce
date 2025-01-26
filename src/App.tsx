@@ -15,6 +15,7 @@ import Products from './Management/List/products.tsx';
 import Orders from './Management/List/orders.tsx';
 import AddRemove from './Management/List/add_remove.tsx';
 import Categories from './Management/List/categories.tsx';
+import AllProducts from './Product/allProducts.tsx';
 //import VerifyAccount from './Authentication/verification.tsx';
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
         <Route path="/auth/forgetpassword" element={<ForgetPassword />} />
         <Route path="/auth/changepassword" element={<ChangePassword />} />
         <Route path="/product" element={<Product />} />
+        <Route path="/allproducts" element={<AllProducts />} />
         <Route path="/adminPanel" element={<AdminPanel />}>
           <Route path="users" element={<Users />} />
           <Route path="products" element={<Products />} />
@@ -44,4 +46,5 @@ function App() {
     </div>
   );
 }
+
 export default App;
