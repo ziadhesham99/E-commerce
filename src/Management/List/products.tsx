@@ -98,18 +98,6 @@ export default function Products() {
         </div>
         <div className={`absolute right-0 bottom-0 grid`}>
           <Link
-            to="/adminPanel/add_remove?action=addCategory"
-            className={` bg-green-800 hover:bg-green-500 rounded-md p-2 m-2`}
-          >
-            Add Category
-          </Link>
-          <Link
-            to="/adminPanel/add_remove?action=removeCategory"
-            className={` bg-red-800 hover:bg-red-500 rounded-md p-2 m-2`}
-          >
-            Remove Category
-          </Link>
-          <Link
             to="/adminPanel/add_remove?action=addProduct"
             className={` bottom-0 bg-green-800 hover:bg-green-500 rounded-md p-2 m-2`}
           >

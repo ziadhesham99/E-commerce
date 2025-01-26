@@ -14,6 +14,7 @@ import Sales from './Management/List/sales.tsx';
 import Products from './Management/List/products.tsx';
 import Orders from './Management/List/orders.tsx';
 import AddRemove from './Management/List/add_remove.tsx';
+import Categories from './Management/List/categories.tsx';
 //import VerifyAccount from './Authentication/verification.tsx';
 
 function App() {
@@ -32,10 +33,12 @@ function App() {
         <Route path="/adminPanel" element={<AdminPanel />}>
           <Route path="users" element={<Users />} />
           <Route path="products" element={<Products />} />
+          <Route path="categories" element={<Categories />} />
           <Route path="orders" element={<Orders />} />
           <Route path="sales" element={<Sales />} />
+          <Route path="add_remove" element={<AddRemove />} />
         </Route>
-        <Route path="/adminPanel/add_remove" element={<AddRemove />} />
+
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </div>

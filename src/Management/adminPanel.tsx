@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 export default function AdminPanel() {
   const darkMode = useDarkMode(state => state.isDarkMode);
-  const list = ['Users', 'Products', 'Orders', 'Sales'];
+  const list = ['Users', 'Products', 'Categories', 'Orders', 'Sales'];
   const [active, setActive] = useState('Users');
   return (
     <div
@@ -34,7 +34,9 @@ export default function AdminPanel() {
           </>
         ))}
       </div>
-      <Outlet />
+      <div className={`p-2`}>
+        <Outlet />
+      </div>
     </div>
   );
 }
