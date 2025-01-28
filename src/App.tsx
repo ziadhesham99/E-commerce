@@ -7,6 +7,7 @@ import NotFoundPage from './NotFound/notFound.tsx';
 import ProfilePage from './profile/profile.tsx';
 import ChangePassword from './Authentication/changePassword.tsx';
 import Cart from './Cart/cart.tsx';
+import PastOrders from './Cart/orders.tsx';
 import Product from './Product/product.tsx';
 import AdminPanel from './Management/adminPanel.tsx';
 import Users from './Management/List/users.tsx';
@@ -16,6 +17,9 @@ import Orders from './Management/List/orders.tsx';
 import AddRemove from './Management/List/add_remove.tsx';
 import Categories from './Management/List/categories.tsx';
 import AllProducts from './Product/allProducts.tsx';
+import HelpCenter from './Help/helpCenter.tsx';
+import ContactUs from './Help/contactUs.tsx';
+
 import EditProduct from './Management/List/edit.tsx';
 import AddImage from './Management/List/addImage.tsx';
 //import VerifyAccount from './Authentication/verification.tsx';
@@ -32,6 +36,9 @@ function App() {
         {/*<Route path="/verifyaccount" element={<VerifyAccount />} />*/}
         <Route path="/auth/forgetpassword" element={<ForgetPassword />} />
         <Route path="/auth/changepassword" element={<ChangePassword />} />
+        <Route path="/pastorders" element={<PastOrders />} />
+        <Route path="/helpcenter" element={<HelpCenter />} />
+        <Route path="/contactus" element={<ContactUs />} />
         <Route path="/product" element={<Product />} />
         <Route path="/allproducts" element={<AllProducts />} />
         <Route path="/adminPanel" element={<AdminPanel />}>
