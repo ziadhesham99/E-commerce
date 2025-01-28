@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { makeApiCall } from '../../makeApiCall.tsx';
 import { Link } from 'react-router-dom';
+import { FaTrash } from 'react-icons/fa';
 
 export default function Categories() {
   const [categories, setCategories] = useState([]);
@@ -71,13 +72,13 @@ export default function Categories() {
               </p>
               <button
                 onClick={() => {
-                  handleDelete(category.name);
+                  handleDelete(category.name).then(() => {});
                   setIsDeleted(true);
                 }}
                 disabled={isDeleted}
-                className={`w-[12%] md:w-[8%]  rounded-md p-1 ml-auto ${isDeleted ? 'disabled:bg-error/80 cursor-not-allowed' : 'bg-error'}`}
+                className={`w-[12%] md:w-[8%] flex justify-center rounded-md p-1 ml-auto ${isDeleted ? 'disabled:bg-error/80 cursor-not-allowed' : 'bg-error'}`}
               >
-                Delete
+                <FaTrash size={20} />
               </button>
               <div className="w-[12%] md:w-[8%]"></div>
             </li>

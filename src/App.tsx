@@ -16,6 +16,8 @@ import Orders from './Management/List/orders.tsx';
 import AddRemove from './Management/List/add_remove.tsx';
 import Categories from './Management/List/categories.tsx';
 import AllProducts from './Product/allProducts.tsx';
+import EditProduct from './Management/List/edit.tsx';
+import AddImage from './Management/List/addImage.tsx';
 //import VerifyAccount from './Authentication/verification.tsx';
 
 function App() {
@@ -39,6 +41,8 @@ function App() {
           <Route path="orders" element={<Orders />} />
           <Route path="sales" element={<Sales />} />
           <Route path="add_remove" element={<AddRemove />} />
+          <Route path="addImage" element={<AddImage />} />
+          <Route path="editProduct" element={<EditProduct />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
