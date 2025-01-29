@@ -78,7 +78,7 @@ export default function EditProduct() {
     const updateProduct = async () => {
       try {
         await makeApiCall({
-          method: 'PUT',
+          method: 'PATCH',
           url: `/products/${id}`,
           auth: true,
           data,

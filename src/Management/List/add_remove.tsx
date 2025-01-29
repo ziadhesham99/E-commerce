@@ -72,10 +72,11 @@ export default function AddRemove() {
           url: '/products',
           auth: true,
           data,
+        }).then(res => {
+          showAlert(title);
+          setIsLoading(false);
+          navigate(`/adminPanel/addImage?id=${res.id}`);
         });
-        showAlert(title);
-        setIsLoading(false);
-        navigate(`/adminPanel/${prevPage}`);
       } catch (error) {
         console.error('Error adding product:', error);
         setIsLoading(false);

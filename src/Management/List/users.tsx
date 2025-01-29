@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { makeApiCall } from '../../makeApiCall.tsx';
+import { Link } from 'react-router-dom';
+import { FaPen } from 'react-icons/fa';
 
 export default function Users() {
   const [users, setUsers] = useState([]);
@@ -57,6 +59,13 @@ export default function Users() {
                 {user.email}
               </p>
               <p className="w-1/4 overflow-hidden">{user.role}</p>
+              <button
+                className={`w-[12%] md:w-[8%] flex justify-center rounded-md p-1 ml-auto bg-green-800 hover:bg-green-500`}
+              >
+                <Link to={`/adminPanel/editUser?id=${user.id}`}>
+                  <FaPen size={20} />
+                </Link>
+              </button>
               <button className="w-[12%] md:w-[8%] bg-error rounded-md p-1 ml-auto">
                 Delete
               </button>

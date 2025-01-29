@@ -19,9 +19,10 @@ import Categories from './Management/List/categories.tsx';
 import AllProducts from './Product/allProducts.tsx';
 import HelpCenter from './Help/helpCenter.tsx';
 import ContactUs from './Help/contactUs.tsx';
-
-import EditProduct from './Management/List/edit.tsx';
+import EditProduct from './Management/List/editProduct.tsx';
 import AddImage from './Management/List/addImage.tsx';
+import EditUser from './Management/List/editUser.tsx';
+import React from 'react';
 //import VerifyAccount from './Authentication/verification.tsx';
 
 function App() {
@@ -50,6 +51,7 @@ function App() {
           <Route path="add_remove" element={<AddRemove />} />
           <Route path="addImage" element={<AddImage />} />
           <Route path="editProduct" element={<EditProduct />} />
+          <Route path="editUser" element={<EditUser />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

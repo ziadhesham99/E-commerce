@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useDarkMode } from '../store.tsx';
 import { makeApiCall } from '../makeApiCall.tsx';
 import { FaArrowLeft } from 'react-icons/fa';
@@ -22,6 +22,7 @@ function SignUp() {
   const [country] = useState('Egypt');
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
   const labelText = ['Home', 'Work', 'Other'];
+  const navigate = useNavigate();
   //const [selectedLabel , setSelectedLabel] =useState("");
 
   const setValue = setter => event => setter(event.target.value);
@@ -56,6 +57,7 @@ function SignUp() {
       .catch(error => {
         console.log(error);
       });
+    navigate('/auth/login');
   };
 
   return (
