@@ -163,18 +163,24 @@ export default function Product() {
         </div>
       </div>
 
-      <h2 className="text-2xl font-bold mb-4 text-l-primary dark:text-d-primary mx-[10%]">
-        Your Cart
-      </h2>
       {products.map(product => (
-        <button
-          onClick={() => addToCart(product)}
-          className="mt-3 bg-l-btn dark:bg-d-btn hover:dark:bg-d-btnHover hover:bg-l-btnHover text-l-primary px-4
+        <div>
+          <button
+            onClick={() => addToCart(product)}
+            className="mt-3 bg-l-btn dark:bg-d-btn hover:dark:bg-d-btnHover hover:bg-l-btnHover text-l-primary px-4
                                 py-2 text-xl rounded-lg flex items-center gap-2
                                 transition-colors mx-[10%]"
-        >
-          Add to cart
-        </button>
+          >
+            Add to cart
+          </button>
+          <button
+            className="mt-3 bg-l-btn dark:bg-d-btn hover:dark:bg-d-btnHover hover:bg-l-btnHover text-l-primary px-4
+                                py-2 text-xl rounded-lg flex items-center gap-2
+                                transition-colors mx-[10%]"
+          >
+            Add to Wishlist
+          </button>
+        </div>
       ))}
       {cartItems.map(item => (
         <div

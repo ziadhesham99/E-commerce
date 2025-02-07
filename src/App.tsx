@@ -23,6 +23,8 @@ import EditProduct from './Management/List/editProduct.tsx';
 import AddImage from './Management/List/addImage.tsx';
 import EditUser from './Management/List/editUser.tsx';
 import React from 'react';
+import Wishlist from './Wishlist/wishlist.tsx';
+
 //import VerifyAccount from './Authentication/verification.tsx';
 
 function App() {
@@ -37,6 +39,7 @@ function App() {
         {/*<Route path="/verifyaccount" element={<VerifyAccount />} />*/}
         <Route path="/auth/forgetpassword" element={<ForgetPassword />} />
         <Route path="/auth/changepassword" element={<ChangePassword />} />
+        <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/pastorders" element={<PastOrders />} />
         <Route path="/helpcenter" element={<HelpCenter />} />
         <Route path="/contactus" element={<ContactUs />} />
