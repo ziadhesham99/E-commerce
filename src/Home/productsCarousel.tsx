@@ -1,5 +1,6 @@
 import Carousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
+
 const productsCarousel = [
   {
     id: 1,
@@ -96,6 +97,7 @@ const productsCarousel = [
 const ProductSlideShow = () => {
   return (
     <Carousel
+      infinite={true}
       responsive={{
         superLargeDesktop: { breakpoint: { max: 4000, min: 1921 }, items: 7 },
         desktop: { breakpoint: { max: 1920, min: 1024 }, items: 6 },
@@ -104,6 +106,10 @@ const ProductSlideShow = () => {
       }}
       arrows
       className={`py-4 w-11/12 sm:w-5/6 mx-auto z-20`}
+      autoPlay={true}
+      pauseOnHover={true}
+      autoPlaySpeed={3000}
+      shouldResetAutoplay={true}
     >
       {productsCarousel.map(product => (
         <div

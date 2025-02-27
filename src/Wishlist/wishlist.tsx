@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FaHeart, FaTrashAlt } from 'react-icons/fa';
+import { FaHeart, FaShoppingCart, FaTrashAlt } from 'react-icons/fa';
 import NavBar from '../components/navBar.tsx';
 import Footer from '../footer/footer.tsx';
 import { useDarkMode } from '../store.tsx';
@@ -9,27 +9,38 @@ function Wishlist() {
   const products = [
     {
       id: 1,
-      name: 'Red Sneakers',
-      price: 55,
-      image: 'https://via.placeholder.com/150',
+      name: 'Product 1',
+      image:
+        'https://ae-pic-a1.aliexpress-media.com/kf/S65c9c4a722e3446480d1b10529e0d293f.jpg_960x960q75.jpg_.avif',
+      price: '100',
     },
     {
       id: 2,
-      name: 'Blue Hat',
-      price: 35,
-      image: 'https://via.placeholder.com/150',
+      name: 'Product 2',
+      image:
+        'https://ae-pic-a1.aliexpress-media.com/kf/Sd183f7319f38497c8adb685cfd670704h.jpg_960x960q75.jpg_.avif',
+      price: '100',
     },
     {
       id: 3,
-      name: 'Black T-shirt',
-      price: 20,
-      image: 'https://via.placeholder.com/150',
+      name: 'Product 3',
+      image:
+        'https://ae-pic-a1.aliexpress-media.com/kf/S253dc0d1a10b4bb582ecd2fc128439a7M.jpg_960x960q75.jpg_.avif',
+      price: '100',
     },
     {
       id: 4,
-      name: 'Brown Jacket',
-      price: 70,
-      image: 'https://via.placeholder.com/150',
+      name: 'Product 4',
+      image:
+        'https://ae-pic-a1.aliexpress-media.com/kf/S97109411e4594f6b9e77f9c94e264049U.jpg_960x960q75.jpg_.avif',
+      price: '100',
+    },
+    {
+      id: 5,
+      name: 'Product 5',
+      image:
+        'https://ae-pic-a1.aliexpress-media.com/kf/S79dbdb5991764cbd9bc9f94ed34f1849V.jpg_960x960q75.jpg_.avif',
+      price: '100',
     },
   ];
 
@@ -47,6 +58,11 @@ function Wishlist() {
   const removeFromWishlist = id => {
     setWishlistItems(prevItems => prevItems.filter(item => item.id !== id));
   };
+
+  const addToCart = product => {
+    console.log(`${product.name} added to cart!`);
+  };
+
   const darkMode = useDarkMode(state => state.isDarkMode);
 
   return (
@@ -84,7 +100,7 @@ function Wishlist() {
           ))}
         </div>
 
-        <div className="border p-4 rounded-lg shadow-lg bg-l-secondary dark:bg-d-secondary">
+        <div className="border p-4 rounded-lg shadow-lg bg-l-sbg dark:bg-d-sbg">
           <h2 className="text-2xl font-bold mb-4">Your Wishlist</h2>
           {wishlistItems.length === 0 ? (
             <p className="text-l-secondary dark:text-d-secondary">
@@ -96,7 +112,7 @@ function Wishlist() {
                 key={item.id}
                 className="flex justify-between items-center my-4 border-b pb-4"
               >
-                <Link to={`/product`}>
+                <Link to={`/product`} className="flex items-center gap-4">
                   <img
                     src={item.image}
                     alt={item.name}
@@ -106,17 +122,25 @@ function Wishlist() {
                     <h3 className="text-lg font-semibold text-l-primary dark:text-d-primary">
                       {item.name}
                     </h3>
-                    <p className="text-l-secondary dark:text-d-secondary font-semibold">
+                    <h4 className="text-l-secondary dark:text-d-primary font-semibold">
                       ${item.price}
-                    </p>
+                    </h4>
                   </div>
                 </Link>
-                <button
-                  onClick={() => removeFromWishlist(item.id)}
-                  className="text-l-primary dark:text-d-primary"
-                >
-                  <FaTrashAlt size={20} />
-                </button>
+                <div className="flex items-center gap-4">
+                  <button
+                    onClick={() => removeFromWishlist(item.id)}
+                    className="text-l-primary dark:text-d-primary"
+                  >
+                    <FaTrashAlt size={20} />
+                  </button>
+                  <button
+                    onClick={() => addToCart(item)}
+                    className="bg-l-btn dark:bg-d-btn text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-l-btnHover dark:hover:bg-d-btnHover transition-colors"
+                  >
+                    <FaShoppingCart /> Add to Cart
+                  </button>
+                </div>
               </div>
             ))
           )}

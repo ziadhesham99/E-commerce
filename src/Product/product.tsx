@@ -20,7 +20,7 @@ const ImageHoverProject: React.FC<{
         <img
           src={imageSrc}
           alt="Original"
-          className="h-16 sm:h-20 sm:w-20 w-16 ml-2 -mb-6 object-cover rounded-lg cursor-pointer"
+          className="h-16 sm:h-20 sm:w-20 w-16 ml-2 -mb-6 p-1 object-cover cursor-pointer bg-gradient-to-r hover:from-red-600 hover:to-violet-600 rounded-lg opacity-60 hover:opacity-100 transition duration-100 hover:duration-200"
         />
       </div>
     </div>
@@ -169,14 +169,14 @@ export default function Product() {
             onClick={() => addToCart(product)}
             className="mt-3 bg-l-btn dark:bg-d-btn hover:dark:bg-d-btnHover hover:bg-l-btnHover text-l-primary px-4
                                 py-2 text-xl rounded-lg flex items-center gap-2
-                                transition-colors mx-[10%]"
+                                transition-colors mx-auto"
           >
-            Add to cart
+            Add to Cart
           </button>
           <button
             className="mt-3 bg-l-btn dark:bg-d-btn hover:dark:bg-d-btnHover hover:bg-l-btnHover text-l-primary px-4
                                 py-2 text-xl rounded-lg flex items-center gap-2
-                                transition-colors mx-[10%]"
+                                transition-colors mx-auto"
           >
             Add to Wishlist
           </button>
@@ -221,7 +221,7 @@ export default function Product() {
           >
             <FaTrashAlt
               size={20}
-              className={`dark:bg-d-secondary rounded p-3/4`}
+              className={`dark:bg-d-secondary rounded p-5/6`}
             />
           </button>
         </div>
