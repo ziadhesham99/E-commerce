@@ -4,6 +4,7 @@ import NavBar from '../components/navBar.tsx';
 import Footer from '../footer/footer.tsx';
 import { useDarkMode } from '../store.tsx';
 import { Link } from 'react-router-dom';
+import { t } from 'i18next';
 
 function Wishlist() {
   const products = [
@@ -71,7 +72,7 @@ function Wishlist() {
     >
       <NavBar />
       <div className="container mx-auto">
-        <h1 className="text-3xl font-bold mb-4 text-center">Wishlist</h1>
+        <h1 className="text-3xl font-bold mb-4 text-center">{t('Wishlist')}</h1>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {products.map(product => (
@@ -94,17 +95,17 @@ function Wishlist() {
                 onClick={() => addToWishlist(product)}
                 className="mt-3 bg-l-btn dark:bg-d-btn text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-l-btnHover dark:hover:bg-d-btnHover transition-colors"
               >
-                <FaHeart /> Add to Wishlist
+                <FaHeart /> {t('Add to Wishlist')}
               </button>
             </div>
           ))}
         </div>
 
         <div className="border p-4 rounded-lg shadow-lg bg-l-sbg dark:bg-d-sbg">
-          <h2 className="text-2xl font-bold mb-4">Your Wishlist</h2>
+          <h2 className="text-2xl font-bold mb-4">{t('Your Wishlist')}</h2>
           {wishlistItems.length === 0 ? (
             <p className="text-l-secondary dark:text-d-secondary">
-              Your wishlist is empty
+              {t('Your wishlist is empty')}
             </p>
           ) : (
             wishlistItems.map(item => (
@@ -120,7 +121,7 @@ function Wishlist() {
                   />
                   <div className="flex flex-col">
                     <h3 className="text-lg font-semibold text-l-primary dark:text-d-primary">
-                      {item.name}
+                      {t(`${item.name}`)}
                     </h3>
                     <h4 className="text-l-secondary dark:text-d-primary font-semibold">
                       ${item.price}
@@ -138,7 +139,7 @@ function Wishlist() {
                     onClick={() => addToCart(item)}
                     className="bg-l-btn dark:bg-d-btn text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-l-btnHover dark:hover:bg-d-btnHover transition-colors"
                   >
-                    <FaShoppingCart /> Add to Cart
+                    <FaShoppingCart /> {t('Add to Cart')}
                   </button>
                 </div>
               </div>

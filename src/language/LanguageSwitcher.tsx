@@ -2,6 +2,7 @@ import useGlobalLanguage from './useGlobalLanguage';
 import { useLanguageStore } from '../store.tsx';
 import Flag from 'react-world-flags';
 import { useState } from 'react';
+import { t } from 'i18next';
 // import { FaLanguage } from 'react-icons/fa'; // Arabic Icon (Example)
 
 const LanguageSwitcher = () => {
@@ -15,7 +16,8 @@ const LanguageSwitcher = () => {
       onClick={() => setIsActive(!isActive)}
     >
       <div className={`text-xl cursor-pointer `}>
-        Language{'   '}
+        {t('Language')}
+        {'   '}
         <span
           className={`text-xs transition-transform duration-500 ${
             isActive ? 'rotate-180' : 'rotate-0'

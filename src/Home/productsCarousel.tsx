@@ -1,5 +1,6 @@
 import Carousel from 'react-multi-carousel';
 import 'react-multi-carousel/lib/styles.css';
+import { t } from 'i18next';
 
 const productsCarousel = [
   {
@@ -127,14 +128,17 @@ const ProductSlideShow = () => {
               <p
                 className={`flex gap-1 ${product.offer != '' ? 'opacity-50 line-through font-semibold' : ' font-bold text-lg'}`}
               >
-                {product.mainPrice} EGP{' '}
+                {product.mainPrice} {t('EGP')}{' '}
               </p>
-              <p className={`font-semibold text-red-600`}> {product.offer}</p>
+              <p className={`font-semibold text-red-600`}>
+                {' '}
+                {t(`${product.offer}`)}
+              </p>
             </div>
             <p
               className={` flex gap-1 ${product.offer != '' ? 'font-bold text-lg' : 'text-transparent text-md'}`}
             >
-              {product.salePrice} EGP
+              {t(`${product.salePrice}`)} {t('EGP')}
             </p>
           </div>
         </div>

@@ -4,8 +4,8 @@ import NavBar from '../components/navBar.tsx';
 import Footer from '../footer/footer.tsx';
 import { FaTrashAlt } from 'react-icons/fa';
 import ProductSlideShow from '../Home/productsCarousel.tsx';
+import { useTranslation } from 'react-i18next';
 
-// ImageHoverProject component
 const ImageHoverProject: React.FC<{
   imageSrc: string;
   onHover: (src: string) => void;
@@ -29,6 +29,7 @@ const ImageHoverProject: React.FC<{
 
 // Parent component with multiple original images (function-based)
 export default function Product() {
+  const { t } = useTranslation();
   const [hoveredImage, setHoveredImage] = useState<string | null>(null);
   const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
   const darkMode = useDarkMode(state => state.isDarkMode);
@@ -143,12 +144,12 @@ export default function Product() {
         >
           <div className={`flex-col`}>
             <div className={`border-b mb-8`}>
-              <h1 className={`text-6xl mb-4`}>Price</h1>
-              <h2 className={`text-3xl mb-2`}>Description</h2>
+              <h1 className={`text-6xl mb-4`}>{t('price')}</h1>
+              <h2 className={`text-3xl mb-2`}>{t('description')}</h2>
               <Rating maxRating={5} />
             </div>
-            <h3 className={`text-2xl my-2`}>Category1</h3>
-            <h3 className={`text-2xl`}>Category2</h3>
+            <h3 className={`text-2xl my-2`}>{t('color')}</h3>
+            <h3 className={`text-2xl`}>{t('size')}</h3>
           </div>
           <div className={`flex flex-row justify-end`}>
             {/* Fixed div to display hovered image */}
@@ -190,14 +191,14 @@ export default function Product() {
                                 py-2 text-xl rounded-lg flex items-center gap-2
                                 transition-colors mx-auto"
           >
-            Add to Cart
+            {t('Add to Cart')}
           </button>
           <button
             className="mt-3 bg-l-btn dark:bg-d-btn hover:dark:bg-d-btnHover hover:bg-l-btnHover text-l-primary px-4
                                 py-2 text-xl rounded-lg flex items-center gap-2
                                 transition-colors mx-auto"
           >
-            Add to Wishlist
+            {t('Add to Wishlist')}
           </button>
         </div>
       ))}
@@ -247,7 +248,7 @@ export default function Product() {
       ))}
       <div className="flex justify-between items-center mt-6 mx-[10%]">
         <h3 className="text-xl font-bold text-l-primary dark:text-d-primary">
-          Total:
+          {t('Total')} :
         </h3>
         <span className="text-xl font-bold text-l-primary dark:text-d-primary">
           ${total.toFixed(2)}
@@ -258,11 +259,11 @@ export default function Product() {
           className="bg-l-btn mb-2 px-4 py-2 text-xl rounded text-green-600 mx-[10%]"
           onClick={() => removeFromCart(item.id)}
         >
-          Submit
+          {t('submit')}
         </button>
       ))}
 
-      <h2 className={`text-3xl my-2 mx-[10%]`}>Recommended</h2>
+      <h2 className={`text-3xl my-2 mx-[10%]`}>{t('Recommended')}</h2>
       <ProductSlideShow />
 
       <Footer />

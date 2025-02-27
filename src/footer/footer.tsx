@@ -1,4 +1,5 @@
-import { FaFacebook, FaTwitter, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { FaFacebook, FaInstagram, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { t } from 'i18next';
 
 const Footer = () => {
   return (
@@ -6,31 +7,30 @@ const Footer = () => {
       <div className="max-w-screen-xl mx-auto px-6 ">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 ">
           <div>
-            <h3 className="text-xl font-semibold mb-4">About Us</h3>
+            <h3 className="text-xl font-semibold mb-4">{t('About Us')}</h3>
             <p className="text-l-secondary dark:text-d-secondary text-sm">
-              We are an e-commerce platform dedicated to offering the best
-              products at competitive prices. With a focus on customer
-              satisfaction, we strive to make online shopping easy and
-              enjoyable.
+              {t(
+                'We are an e-commerce platform dedicated to offering the best\nproducts at competitive prices. With a focus on customer\nsatisfaction, we strive to make online shopping easy and\nenjoyable.',
+              )}
             </p>
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-4">Helpful Links</h3>
+            <h3 className="text-xl font-semibold mb-4">{t('Helpful Links')}</h3>
             <ul className="space-y-2">
               <li>
                 <a href="/about" className="hover:text-l-btn hover:underline">
-                  About Us
+                  {t('About Us')}
                 </a>
               </li>
               <li>
                 <a href="/contact" className="hover:text-l-btn hover:underline">
-                  Contact
+                  {t('Contact')}
                 </a>
               </li>
               <li>
                 <a href="/faq" className="hover:text-l-btn hover:underline">
-                  FAQ
+                  {t('FAQ')}
                 </a>
               </li>
             </ul>
@@ -38,11 +38,13 @@ const Footer = () => {
 
           {/* Customer Service Section */}
           <div>
-            <h3 className="text-xl font-semibold mb-4">Customer Service</h3>
+            <h3 className="text-xl font-semibold mb-4">
+              {t('Customer Service')}
+            </h3>
             <ul className="space-y-2">
               <li>
                 <a href="/returns" className="hover:text-l-btn hover:underline">
-                  Returns & Exchanges
+                  {t('Returns & Exchanges')}
                 </a>
               </li>
               <li>
@@ -50,17 +52,17 @@ const Footer = () => {
                   href="/shipping"
                   className="hover:text-l-btn hover:underline"
                 >
-                  Shipping Information
+                  {t('Shipping Information')}
                 </a>
               </li>
               <li>
                 <a href="/privacy" className="hover:text-l-btn hover:underline">
-                  Privacy Policy
+                  {t('Privacy Policy')}
                 </a>
               </li>
               <li>
                 <a href="/terms" className="hover:text-l-btn hover:underline">
-                  Terms & Conditions
+                  {t('Terms & Conditions')}
                 </a>
               </li>
             </ul>
@@ -68,7 +70,7 @@ const Footer = () => {
 
           {/* Follow Us Section */}
           <div>
-            <h3 className="text-xl font-semibold mb-4">Follow Us</h3>
+            <h3 className="text-xl font-semibold mb-4">{t('Follow Us')}</h3>
             <div className="flex space-x-4 text-2xl">
               <a
                 href="https://facebook.com"

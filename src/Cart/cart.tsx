@@ -3,6 +3,7 @@ import { FaCartPlus, FaTrashAlt } from 'react-icons/fa';
 import NavBar from '../components/navBar.tsx';
 import Footer from '../footer/footer.tsx';
 import { useDarkMode } from '../store.tsx';
+import { t } from 'i18next';
 
 function Cart() {
   const darkMode = useDarkMode(state => state.isDarkMode);
@@ -76,10 +77,6 @@ function Cart() {
     >
       <NavBar />
       <div className="container mx-auto">
-        <h1 className="text-3xl font-bold mb-4 text-l-primary dark:text-d-primary text-center">
-          Shopping Cart
-        </h1>
-
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {products.map(product => (
             <div
@@ -101,7 +98,7 @@ function Cart() {
                 onClick={() => addToCart(product)}
                 className="mt-3 bg-l-btn dark:bg-d-btn text-white px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-l-btnHover dark:hover:bg-d-btnHover transition-colors"
               >
-                <FaCartPlus /> Add to Cart
+                <FaCartPlus /> {t('Add to Cart')}
               </button>
             </div>
           ))}
@@ -109,11 +106,11 @@ function Cart() {
 
         <div className="border p-4 rounded-lg shadow-lg bg-l-sbg dark:bg-d-sbg">
           <h2 className="text-2xl font-bold mb-4 text-l-primary dark:text-d-primary">
-            Your Cart
+            {t('Your Cart')}
           </h2>
           {cartItems.length === 0 ? (
             <p className="text-l-primary dark:text-d-primary">
-              Your cart is empty
+              {t('Your cart is empty')}
             </p>
           ) : (
             <>
@@ -164,7 +161,7 @@ function Cart() {
               ))}
               <div className="flex justify-between items-center mt-6">
                 <h3 className="text-xl font-bold text-l-primary dark:text-d-primary">
-                  Total:
+                  {t('Total')} :
                 </h3>
                 <span className="text-xl font-bold text-l-secondary dark:text-d-secondary">
                   ${total.toFixed(2)}
@@ -176,7 +173,7 @@ function Cart() {
 
         <div className="border p-4 rounded-lg shadow-lg bg-l-sbg dark:bg-d-sbg mt-6">
           <h2 className="text-2xl font-bold mb-4 text-l-primary dark:text-d-primary">
-            Payment Method
+            {t('Payment Method')}
           </h2>
           <div className="space-y-4">
             <label className="flex items-center gap-4">
@@ -210,7 +207,7 @@ function Cart() {
                 className="form-radio text-l-primary dark:text-d-primary"
               />
               <span className="text-l-primary dark:text-d-primary">
-                Cash on Delivery
+                {t('Cash on Delivery')}
               </span>
             </label>
           </div>
@@ -220,7 +217,7 @@ function Cart() {
             </p>
           )}
           <button className="bg-l-btn my-2 px-4 py-2 text-xl rounded text-green-600">
-            Submit
+            {t('submit')}
           </button>
         </div>
       </div>
