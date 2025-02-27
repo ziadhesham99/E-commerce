@@ -14,7 +14,7 @@ const ImageHoverProject: React.FC<{
     <div className="relative flex flex-col justify-center items-center p-4">
       {/* Original image div */}
       <div
-        onMouseEnter={() => onHover(imageSrc)} // When hovered, set the hovered image
+        onMouseEnter={() => onHover(imageSrc)}
         className={`w-[80%] justify-center`}
       >
         <img
@@ -30,6 +30,7 @@ const ImageHoverProject: React.FC<{
 // Parent component with multiple original images (function-based)
 export default function Product() {
   const [hoveredImage, setHoveredImage] = useState<string | null>(null);
+  const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
   const darkMode = useDarkMode(state => state.isDarkMode);
 
   interface RatingProps {
@@ -80,11 +81,22 @@ export default function Product() {
   ];
 
   const handleMouseEnter = (src: string) => {
-    setHoveredImage(src); // Set the hovered image when mouse enters
+    setHoveredImage(src);
   };
 
   useEffect(() => {
-    setHoveredImage(imageSrcs[0]); // Set the first image as the default
+    setHoveredImage(imageSrcs[0]);
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { left, top, width, height } =
+      e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - left) / width) * 100;
+    const y = ((e.clientY - top) / height) * 100;
+    setZoomPosition({ x, y });
+  };
+  useEffect(() => {
+    setZoomPosition({ x: 0, y: 0 });
   }, []);
 
   const [cartItems, setCartItems] = useState([]),
@@ -141,14 +153,21 @@ export default function Product() {
           <div className={`flex flex-row justify-end`}>
             {/* Fixed div to display hovered image */}
             {hoveredImage && (
-              <div className="transition-opacity duration-300 transform">
+              <div
+                className="overflow-hidden rounded-lg"
+                onMouseMove={handleMouseMove}
+              >
                 <img
                   src={hoveredImage}
                   alt="Projected"
-                  className="md:h-[400px] lg:h-[400px] xl:h-[400px] 2xl:h-[400px] md:w-[400px] lg:w-[400px] xl:w-[400px] 2xl:w-[400px] sm:h-[350px] sm:w-[350px] h-[300px] w-[300px] object-fill rounded-lg cursor-pointer"
+                  className="md:h-[400px] w-[400px] object-cover rounded-lg cursor-pointer transition-transform duration-300 transform scale-10 hover:scale-[1.2]"
+                  style={{
+                    transformOrigin: `${zoomPosition.x}% ${zoomPosition.y}%`,
+                  }}
                 />
               </div>
             )}
+
             {/* Render original images */}
             <div className="flex flex-col scrollbar-thin scrollbar-thumb-l-sbg scrollbar-track-l-pbg dark:scrollbar-thumb-d-sbg dark:scrollbar-track-d-pbg justify-around mb-0 -ml-6 h-[300px] sm:h-[350px] md:h-[400px] lg:h-[400px] xl:h-[400px] 2xl:h-[400px] overflow-y-auto">
               {imageSrcs.map((imageSrc, index) => (
