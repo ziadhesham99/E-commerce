@@ -34,6 +34,7 @@ import Store from './Management/others/store.tsx';
 import CouponControl from './Management/control/coupon_control.tsx';
 import CountryControl from './Management/control/country_control.tsx';
 import StoreControl from './Management/control/store_control.tsx';
+import DiscountControl from './Management/control/discount_control.tsx';
 
 function App() {
   return (
@@ -72,6 +73,7 @@ function App() {
             <Route path="coupon_control" element={<CouponControl />} />
             <Route path="country_control" element={<CountryControl />} />
             <Route path="store_control" element={<StoreControl />} />
+            <Route path="discount_control" element={<DiscountControl />} />
           </Route>
         </Route>
 
