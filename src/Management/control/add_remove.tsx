@@ -172,13 +172,13 @@ export default function AddRemove() {
     setItems(items.filter((_, i) => i !== index));
   };
 
-  const handleCategoryChange = (category: string) => {
-    if (categoriesArray.includes(category)) {
-      setCategoriesArray(categoriesArray.filter(item => item !== category));
-    } else {
-      setCategoriesArray([...categoriesArray, category]);
-    }
-  };
+  // const handleCategoryChange = (category: string) => {
+  //   if (categoriesArray.includes(category)) {
+  //     setCategoriesArray(categoriesArray.filter(item => item !== category));
+  //   } else {
+  //     setCategoriesArray([...categoriesArray, category]);
+  //   }
+  // };
 
   useEffect(() => {
     fetchCategories();
