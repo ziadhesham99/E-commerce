@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useDarkMode, useIdStore } from '../store';
 import { makeApiCall } from '../makeApiCall';
-import { useNavigate } from 'react-router-dom';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -10,6 +9,7 @@ function Login() {
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
   const [isLoading, setIsLoading] = useState(false);
   const [passwordError, setPasswordError] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const setUserId = useIdStore(state => state.setUserId);
 
@@ -31,24 +31,29 @@ function Login() {
         navigate('/');
       })
       .catch(error => {
-        if (error.status === 400 || error.status === 404) {
+        const status = error?.response?.status;
+        if (status === 400 || status === 404 || status === 401) {
           setPasswordError(true);
+        } else {
+          console.log('Unexpected error:', error);
         }
-        console.log(error);
       })
       .finally(() => {
         setIsLoading(false);
       });
   };
+
   return (
     <>
       <div
-        className={`flex items-center justify-center min-h-screen bg-l-pbg dark:bg-d-pbg ${darkMode ? 'dark' : ''}  `}
+        className={`flex items-center justify-center min-h-screen bg-l-pbg dark:bg-d-pbg ${darkMode ? 'dark' : ''}`}
       >
         <div className="w-full max-w-md p-8 space-y-8 bg-l-sbg dark:bg-d-sbg rounded-lg shadow-lg">
           <h2 className="text-2xl font-bold text-center text-l-primary dark:text-d-primary">
             Login
           </h2>
+
+          {/* ✅ FIXED FORM */}
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label
@@ -70,7 +75,8 @@ function Login() {
                 placeholder="Enter your email"
               />
             </div>
-            <div className="max-w-md mx-auto bg-l-sbg dark:bg-d-sbg  rounded-lg">
+
+            <div className="max-w-md mx-auto bg-l-sbg dark:bg-d-sbg rounded-lg relative">
               <div>
                 <label
                   htmlFor="password"
@@ -78,8 +84,9 @@ function Login() {
                 >
                   Password
                 </label>
+
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   id="password"
                   value={password}
                   onChange={e => {
@@ -90,6 +97,15 @@ function Login() {
                   className={`w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus ${passwordError ? 'border-red-600 dark:border-red-600' : ''}`}
                   placeholder="Enter your password"
                 />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(prev => !prev)}
+                  className="absolute right-4 top-9 text-sm text-l-secondary dark:text-d-secondary focus:outline-none"
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+
                 {passwordError && (
                   <p className="text-sm text-error dark:text-d-error mt-2">
                     Incorrect email or password. Please try again.
@@ -97,6 +113,7 @@ function Login() {
                 )}
               </div>
             </div>
+
             <button
               type="submit"
               disabled={isLoading}
@@ -116,8 +133,9 @@ function Login() {
               )}
             </button>
           </form>
+
           <p className="text-sm text-center text-l-secondary dark:text-d-secondary">
-            Don't have an account ?{' '}
+            Don't have an account?{' '}
             <Link
               to="/auth/signup"
               className="text-l-formText_Focus dark:text-d-formText_Focus hover:underline"
@@ -125,13 +143,14 @@ function Login() {
               Sign up
             </Link>
           </p>
+
           <p className="text-sm text-center text-l-secondary dark:text-d-secondary">
-            can't remember the password ?{' '}
+            Can't remember the password?{' '}
             <Link
               to="/auth/forgetpassword"
               className="text-l-formText_Focus dark:text-d-formText_Focus hover:underline"
             >
-              forget the password
+              Forget the password
             </Link>
           </p>
         </div>

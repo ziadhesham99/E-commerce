@@ -241,6 +241,7 @@ function SignUp() {
                   id="birthDate"
                   value={birthDate}
                   onChange={setValue(setBirthDate)}
+                  max={new Date().toISOString().split('T')[0]}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your BirthDate"

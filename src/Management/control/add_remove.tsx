@@ -9,29 +9,42 @@ export default function AddRemove() {
   const [description, setDescription] = useState('');
   const [returnable, setReturnable] = useState(false);
   const [replaceable, setReplaceable] = useState(false);
-  const [tags, setTags] = useState([]);
+  const [tags, setTags] = useState<string[]>([]);
   const [newTag, setNewTag] = useState('');
   const [items, setItems] = useState<
-    { size: string; price: number; quantity: number; color?: string }[]
+    {
+      size: string;
+      price: number;
+      color?: string;
+      store: {
+        name: string;
+        quantity: number;
+      }[];
+    }[]
   >([]);
+
   const [newItemSize, setNewItemSize] = useState('');
   const [newItemPrice, setNewItemPrice] = useState<number>(0);
   const [newItemQuantity, setNewItemQuantity] = useState<number>(0);
   const [newItemColor, setNewItemColor] = useState('');
-  const [categoriesArray, setCategoriesArray] = useState([]);
+  const [newItemStoreName, setNewItemStoreName] = useState('');
+
+  const [categoriesArray, setCategoriesArray] = useState<string[]>([]);
   const [categories, setCategories] = useState([]);
-  const [storeName, setStoreName] = useState('');
   const [sizeDescription, setSizeDescription] = useState('');
   const action = searchParams.get('action');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const prevPage = action === 'addCategory' ? 'categories' : 'products';
-  const showAlert = name => {
+
+  const showAlert = (name: string) => {
     window.alert(`Successfully added ${name}!`);
   };
+
   const handleSubmitCategory = e => {
-    setIsLoading(true);
     e.preventDefault();
+    setIsLoading(true);
+
     const fetchCategories = async () => {
       try {
         await makeApiCall({
@@ -48,42 +61,61 @@ export default function AddRemove() {
         setIsLoading(false);
       }
     };
+
     fetchCategories();
   };
+
   const handleSubmitProduct = e => {
     e.preventDefault();
     setIsLoading(true);
-    const data = {
+
+    const phaseOneData = {
       title: title,
       description: description,
       returnable: returnable,
       replaceable: replaceable,
       tags: tags,
-      items: items,
       categories: categoriesArray,
-      storeName: storeName,
       sizeDescription: sizeDescription,
     };
-    console.log(data);
+
     const fetchProducts = async () => {
       try {
-        await makeApiCall({
+        const res = await makeApiCall({
           method: 'POST',
           url: '/products',
           auth: true,
-          data,
-        }).then(res => {
-          showAlert(title);
-          setIsLoading(false);
-          navigate(`/adminPanel/addImage?id=${res.id}`);
+          data: phaseOneData,
         });
+
+        const productId = res?.id;
+        if (!productId) {
+          throw new Error('No product ID returned from Phase One.');
+        }
+
+        const phaseTwoData = {
+          items: items,
+        };
+
+        await makeApiCall({
+          method: 'POST',
+          url: `/products/${productId}/items`,
+          auth: true,
+          data: phaseTwoData,
+        });
+
+        showAlert(title);
+        setIsLoading(false);
+        navigate(`/adminPanel/addImage?id=${productId}`);
       } catch (error) {
         console.error('Error adding product:', error);
         setIsLoading(false);
       }
     };
+
     fetchProducts();
   };
+
   const fetchCategories = async () => {
     try {
       const res = await makeApiCall({
@@ -96,51 +128,76 @@ export default function AddRemove() {
       console.error('Error fetching categories:', error);
     }
   };
+
   const addTag = () => {
     if (newTag.trim() !== '') {
       setTags([...tags, newTag.trim()]);
       setNewTag('');
     }
   };
+
   const removeTag = index => {
     setTags(tags.filter((_, i) => i !== index));
   };
+
   const addItem = () => {
-    if (newItemSize.trim() !== '' && newItemPrice > 0 && newItemQuantity > 0) {
+    if (
+      newItemSize.trim() !== '' &&
+      newItemPrice > 0 &&
+      newItemQuantity > 0 &&
+      newItemStoreName.trim() !== ''
+    ) {
       const newItem = {
         size: newItemSize.trim(),
         price: newItemPrice,
-        quantity: newItemQuantity,
         color: newItemColor.trim() || undefined,
+        store: [
+          {
+            name: newItemStoreName.trim(),
+            quantity: newItemQuantity,
+          },
+        ],
       };
+
       setItems([...items, newItem]);
       setNewItemSize('');
       setNewItemPrice(0);
       setNewItemQuantity(0);
       setNewItemColor('');
+      setNewItemStoreName('');
     }
   };
-  const removeItem = index => {
+
+  const removeItem = (index: number) => {
     setItems(items.filter((_, i) => i !== index));
   };
+
+  const handleCategoryChange = (category: string) => {
+    if (categoriesArray.includes(category)) {
+      setCategoriesArray(categoriesArray.filter(item => item !== category));
+    } else {
+      setCategoriesArray([...categoriesArray, category]);
+    }
+  };
+
   useEffect(() => {
     fetchCategories();
   }, []);
 
   return (
-    <div>
-      <div className={`flex items-center gap-2`}>
-        <button
-          className={`bg-l-btn hover:bg-l-btnHover rounded-md p-2 dark:bg-d-btn dark:hover:bg-d-btnHover`}
-        >
-          <Link to={`/adminPanel/${prevPage}`}>Back</Link>
-        </button>
-      </div>
-      <div className={`flex justify-center`}>
+    <div className={'p-1'}>
+      <Link
+        className=" bg-l-btn hover:bg-l-btnHover rounded-md p-2 dark:bg-d-btn dark:hover:bg-d-btnHover"
+        to={`/adminPanel/${prevPage}`}
+      >
+        Back
+      </Link>
+
+      <div className="flex justify-center">
         {action === 'addCategory' ? (
           <form
             onSubmit={handleSubmitCategory}
-            className={`w-2/3 grid text-l-secondary dark:text-d-secondary`}
+            className="w-2/3 grid text-l-secondary dark:text-d-secondary"
           >
             <input
               type="text"
@@ -153,7 +210,7 @@ export default function AddRemove() {
             <button
               type="submit"
               disabled={isLoading}
-              className={`w-full px-4 py-2 font-bold text-l-btnText dark:text-d-btnText bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none`}
+              className="w-full px-4 py-2 font-bold text-l-btnText dark:text-d-btnText bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none"
             >
               {isLoading ? 'Adding...' : 'Add Category'}
             </button>
@@ -161,12 +218,10 @@ export default function AddRemove() {
         ) : (
           <form
             onSubmit={handleSubmitProduct}
-            className={`w-2/3 grid text-l-secondary dark:text-d-secondary `}
+            className="w-2/3 grid text-l-secondary dark:text-d-secondary"
           >
-            <label
-              htmlFor="title"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-            >
+            {/* Title */}
+            <label htmlFor="title" className="block text-sm font-medium">
               Title
             </label>
             <input
@@ -175,15 +230,12 @@ export default function AddRemove() {
               value={title}
               onChange={e => setTitle(e.target.value)}
               required
-              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md focus:outline-none"
+              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
               placeholder="Enter Title"
             />
 
-            {/* Description Textarea */}
-            <label
-              htmlFor="description"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-            >
+            {/* Description */}
+            <label htmlFor="description" className="block text-sm font-medium">
               Description
             </label>
             <textarea
@@ -191,14 +243,14 @@ export default function AddRemove() {
               value={description}
               onChange={e => setDescription(e.target.value)}
               required
-              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md focus:outline-none"
+              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
               placeholder="Enter Description"
-            ></textarea>
+            />
 
-            {/* Size Description Input */}
+            {/* Size Description */}
             <label
               htmlFor="sizeDescription"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+              className="block text-sm font-medium"
             >
               Size Description URL
             </label>
@@ -208,14 +260,12 @@ export default function AddRemove() {
               value={sizeDescription}
               onChange={e => setSizeDescription(e.target.value)}
               required
-              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md focus:outline-none"
-              placeholder="Enter the sizeDescription URL"
+              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+              placeholder="Enter sizeDescription URL"
             />
 
-            {/* Returnable Radio Buttons */}
-            <label className="block text-sm font-medium text-l-secondary dark:text-d-secondary">
-              Returnable
-            </label>
+            {/* Returnable */}
+            <label className="block text-sm font-medium">Returnable</label>
             <div className="flex items-center gap-2">
               <label>
                 <input
@@ -237,10 +287,8 @@ export default function AddRemove() {
               </label>
             </div>
 
-            {/* Replaceable Radio Buttons */}
-            <label className="block text-sm font-medium text-l-secondary dark:text-d-secondary">
-              Replaceable
-            </label>
+            {/* Replaceable */}
+            <label className="block text-sm font-medium">Replaceable</label>
             <div className="flex items-center gap-2">
               <label>
                 <input
@@ -262,28 +310,8 @@ export default function AddRemove() {
               </label>
             </div>
 
-            {/* Store Name Input */}
-            <label
-              htmlFor="storeName"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-            >
-              Store Name
-            </label>
-            <input
-              type="text"
-              id="storeName"
-              value={storeName}
-              onChange={e => setStoreName(e.target.value)}
-              required
-              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md focus:outline-none"
-              placeholder="Enter Store Name"
-            />
-
-            {/* Tags Input */}
-            <label
-              htmlFor="newTag"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-            >
+            {/* Tags */}
+            <label htmlFor="newTag" className="block text-sm font-medium">
               Add Tag
             </label>
             <input
@@ -291,7 +319,7 @@ export default function AddRemove() {
               id="newTag"
               value={newTag}
               onChange={e => setNewTag(e.target.value)}
-              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md focus:outline-none"
+              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
               placeholder="Add Tag"
             />
             <button
@@ -316,11 +344,8 @@ export default function AddRemove() {
               ))}
             </ul>
 
-            {/* Items Input */}
-            <label
-              htmlFor="newItemSize"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-            >
+            {/* Items */}
+            <label htmlFor="newItemSize" className="block text-sm font-medium">
               Item Size
             </label>
             <input
@@ -328,14 +353,11 @@ export default function AddRemove() {
               id="newItemSize"
               value={newItemSize}
               onChange={e => setNewItemSize(e.target.value)}
-              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md focus:outline-none"
+              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
               placeholder="Enter Size"
             />
 
-            <label
-              htmlFor="newItemPrice"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
-            >
+            <label htmlFor="newItemPrice" className="block text-sm font-medium">
               Item Price
             </label>
             <input
@@ -343,13 +365,13 @@ export default function AddRemove() {
               id="newItemPrice"
               value={newItemPrice}
               onChange={e => setNewItemPrice(parseFloat(e.target.value))}
-              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md focus:outline-none"
+              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
               placeholder="Enter Price"
             />
 
             <label
               htmlFor="newItemQuantity"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+              className="block text-sm font-medium"
             >
               Item Quantity
             </label>
@@ -358,14 +380,26 @@ export default function AddRemove() {
               id="newItemQuantity"
               value={newItemQuantity}
               onChange={e => setNewItemQuantity(parseInt(e.target.value))}
-              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md focus:outline-none"
+              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
               placeholder="Enter Quantity"
             />
 
             <label
-              htmlFor="newItemColor"
-              className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+              htmlFor="newItemStoreName"
+              className="block text-sm font-medium"
             >
+              Store Name
+            </label>
+            <input
+              type="text"
+              id="newItemStoreName"
+              value={newItemStoreName}
+              onChange={e => setNewItemStoreName(e.target.value)}
+              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+              placeholder="Enter Store Name"
+            />
+
+            <label htmlFor="newItemColor" className="block text-sm font-medium">
               Item Color (Optional)
             </label>
             <input
@@ -373,9 +407,10 @@ export default function AddRemove() {
               id="newItemColor"
               value={newItemColor}
               onChange={e => setNewItemColor(e.target.value)}
-              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md focus:outline-none"
-              placeholder="Enter Color"
+              className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+              placeholder="Enter Color (Optional)"
             />
+
             <button
               type="button"
               onClick={addItem}
@@ -383,26 +418,23 @@ export default function AddRemove() {
             >
               Add Item
             </button>
+
             <ul>
               {items.map((item, index) => (
                 <li key={index} className="flex justify-between items-center">
-                  <span>
-                    Size: {item.size}, Price: ${item.price}, Quantity:{' '}
-                    {item.quantity}
-                    {item.color && `, Color: ${item.color}`}
-                  </span>
+                  Size: {item.size}, Price: {item.price}, Color:{' '}
+                  {item.color || ''} | Store: {item.store[0].name}, Quantity:{' '}
+                  {item.store[0].quantity}
                   <button
                     type="button"
                     onClick={() => removeItem(index)}
-                    className="text-red-600"
+                    className="text-red-600 ml-4"
                   >
                     Remove
                   </button>
                 </li>
               ))}
             </ul>
-
-            {/* Categories Select */}
             <label
               htmlFor="categories"
               className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
@@ -411,7 +443,7 @@ export default function AddRemove() {
             </label>
             <select
               id="categories"
-              className={`bg-l-sbg dark:bg-d-sbg text-l-secondary dark:text-d-secondary px-4 py-2 my-2 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus`}
+              className={`bg - l - sbg dark:bg-d-sbg text-l-secondary dark:text-d-secondary px-4 py-2 my-2 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus`}
               multiple
               value={categoriesArray}
               onChange={e => {
@@ -439,11 +471,10 @@ export default function AddRemove() {
                 </option>
               ))}
             </select>
-
             <button
               type="submit"
               disabled={isLoading}
-              className={`w-full px-4 py-2 font-bold text-l-btnText dark:text-d-btnText bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none`}
+              className="mt-2 w-full px-4 py-2 font-bold text-l-btnText dark:text-d-btnText bg-l-btn dark:bg-d-btn rounded-md hover:bg-l-btnHover dark:hover:bg-d-btnHover focus:outline-none"
             >
               {isLoading ? 'Adding...' : 'Add Product'}
             </button>

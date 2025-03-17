@@ -26,15 +26,21 @@ function ChangePassword() {
       setError('New password and confirm password do not match');
       return;
     }
+    if (newPassword == confirmPassword && newPassword == oldPassword) {
+      setError("The new password can't be the same as the old one");
+      return;
+    }
     makeApiCall({
       method: 'PATCH',
-      url: '/user/change-password',
+      url: '/users/change-password',
+      auth: true,
       data,
     })
       .then(() => {
-        alert('Password successfully changed!');
+        navigate('/profile');
       })
       .catch(error => {
+        if (error.status == 400) setError('The old password is wrong');
         console.log(error);
       });
   };

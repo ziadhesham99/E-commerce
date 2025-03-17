@@ -59,13 +59,12 @@ export default function Users() {
                 {user.email}
               </p>
               <p className="w-1/4 overflow-hidden">{user.role}</p>
-              <button
+              <Link
+                to={`/adminPanel/editUser?id=${user.id}`}
                 className={`w-[12%] md:w-[8%] flex justify-center rounded-md p-1 ml-auto bg-green-800 hover:bg-green-500`}
               >
-                <Link to={`/adminPanel/editUser?id=${user.id}`}>
-                  <FaPen size={20} />
-                </Link>
-              </button>
+                <FaPen size={20} />
+              </Link>
               <button className="w-[12%] md:w-[8%] bg-error rounded-md p-1 ml-auto">
                 Delete
               </button>

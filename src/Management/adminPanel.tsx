@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 export default function AdminPanel() {
   const darkMode = useDarkMode(state => state.isDarkMode);
-  const list = ['Users', 'Products', 'Categories', 'Orders', 'Sales'];
+  const list = ['Users', 'Products', 'Categories', 'Orders', 'Sales', 'Others'];
   const [active, setActive] = useState('Users');
   return (
     <div
@@ -25,7 +25,7 @@ export default function AdminPanel() {
           <>
             <Link
               className={`flex hover:bg-l-btnHover dark:hover:bg-d-btnHover cursor-pointer justify-center p-2 w-full ${active === e ? 'bg-l-btnHover dark:bg-d-btnHover' : ''}`}
-              to={`${e === 'Users' ? '/adminPanel/users' : e}`}
+              to={e === 'Others' ? 'others/discount' : e}
               onClick={() => setActive(e)}
             >
               {e}

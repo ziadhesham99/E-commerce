@@ -3,7 +3,7 @@ import { CalendarIcon, ShoppingBagIcon } from 'lucide-react';
 import { useDarkMode } from '../store.tsx';
 import NavBar from '../components/navBar.tsx';
 import Footer from '../footer/footer.tsx';
-import ProductSlideShow from '../Home/productsCarousel.tsx';
+import ProductSlideShow from '../components/productsCarousel.tsx';
 
 const PastOrders: React.FC = () => {
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);

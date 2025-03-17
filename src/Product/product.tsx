@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import NavBar from '../components/navBar.tsx';
 import Footer from '../footer/footer.tsx';
 import { FaTrashAlt } from 'react-icons/fa';
-import ProductSlideShow from '../Home/productsCarousel.tsx';
+import ProductSlideShow from '../components/productsCarousel.tsx';
 import { useTranslation } from 'react-i18next';
 
 const ImageHoverProject: React.FC<{

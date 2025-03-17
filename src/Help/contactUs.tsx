@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { useDarkMode } from '../store.tsx';
 import NavBar from '../components/navBar.tsx';
 import Footer from '../footer/footer.tsx';
+import { FaWhatsapp } from 'react-icons/fa';
+import { makeApiCall } from '../makeApiCall.tsx';
 
-const ContactUs: React.FC = () => {
-  const darkMode: boolean = useDarkMode(state => state.isDarkMode);
+export default function ContactUs() {
+  const darkMode = useDarkMode(state => state.isDarkMode);
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
+    title: '',
+    description: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -21,82 +22,81 @@ const ContactUs: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    // Logic to send data to a server can be added here
+    const data = {
+      title: formData.title,
+      description: formData.description,
+    };
+    makeApiCall({
+      method: 'POST',
+      url: '/customer-service',
+      auth: true,
+      data,
+    })
+      .then(() => {
+        setIsSubmitted(true);
+      })
+      .catch(e => {
+        console.log(e);
+      });
   };
 
   return (
-    <div className={`text-sm sm:text-md ${darkMode ? 'dark' : ''}`}>
+    <div
+      className={` h-screen grid text-sm sm:text-md bg-l-pbg text-l-primary dark:text-d-primary dark:bg-d-pbg ${darkMode ? 'dark' : ''}`}
+    >
       <NavBar />
-      <div className="max-w-4xl mx-auto p-4">
-        <h1 className="text-2xl font-bold mb-6 text-l-primary dark:text-d-primary">
+      <div className="w-11/12 sm:w-5/6 mx-auto py-8">
+        <h1 className="text-2xl font-bold text-l-primary dark:text-d-primary mb-6">
           Contact Us
         </h1>
         {!isSubmitted ? (
-          <form className="space-y-4" onSubmit={handleSubmit}>
+          <form className="space-y-6  " onSubmit={handleSubmit}>
             <div>
               <label
-                htmlFor="name"
-                className="block text-l-primary dark:text-d-primary font-medium"
+                htmlFor="title"
+                className="block font-medium text-l-secondary dark:text-d-secondary"
               >
-                Name
+                Title
               </label>
               <input
                 type="text"
-                id="name"
-                name="name"
-                value={formData.name}
+                id="title"
+                name="title"
+                value={formData.title}
                 onChange={handleChange}
-                className="w-full p-2 border rounded-md shadow-sm bg-l-pbg dark:bg-d-pbg text-l-primary dark:text-d-primary"
+                className="w-full px-4 py-2 mt-1 text-black border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                 required
               />
             </div>
-
             <div>
               <label
-                htmlFor="email"
-                className="block text-l-primary dark:text-d-primary font-medium"
+                htmlFor="description"
+                className="block font-medium text-l-secondary dark:text-d-secondary"
               >
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                className="w-full p-2 border rounded-md shadow-sm bg-l-pbg dark:bg-d-pbg text-l-primary dark:text-d-primary"
-                required
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="message"
-                className="block text-l-primary dark:text-d-primary font-medium"
-              >
-                Message
+                Description
               </label>
               <textarea
-                id="message"
-                name="message"
-                value={formData.message}
+                id="description"
+                name="description"
+                value={formData.description}
                 onChange={handleChange}
-                className="w-full p-2 border rounded-md shadow-sm bg-l-pbg dark:bg-d-pbg text-l-primary dark:text-d-primary"
+                className="w-full px-4 py-2 mt-1 border text-black rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                 rows={4}
                 required
               ></textarea>
             </div>
 
-            <button
-              type="submit"
-              className="px-4 py-2 text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-md"
-            >
-              Submit
-            </button>
+            <center>
+              <button
+                type="submit"
+                className="w-4/5 px-4 py-2 rounded-md shadow-md bg-l-btn text-l-btnText hover:bg-l-btnHover dark:bg-d-btn dark:text-d-btnText dark:hover:bg-d-btnHover transition"
+              >
+                Submit
+              </button>
+            </center>
           </form>
         ) : (
-          <div className="bg-l-pbg dark:bg-d-pbg shadow-md rounded-lg p-4 text-center">
+          <div className="bg-l-sbg dark:bg-d-sbg shadow-md rounded-lg p-6 text-center">
             <h2 className="text-lg font-bold text-l-primary dark:text-d-primary">
               Thank You!
             </h2>
@@ -106,9 +106,23 @@ const ContactUs: React.FC = () => {
           </div>
         )}
       </div>
+
+      <div className="max-w-4xl mx-auto py-6 px-4">
+        <div className="flex flex-col sm:flex-row justify-between items-center">
+          <div className="flex items-center space-x-2 mb-4 sm:mb-0">
+            <FaWhatsapp className="text-2xl text-green-500" />
+            <a
+              href="https://wa.me/1234567890"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-l-primary dark:text-d-primary hover:underline"
+            >
+              +1234567890
+            </a>
+          </div>
+        </div>
+      </div>
       <Footer />
     </div>
   );
-};
-
-export default ContactUs;
+}

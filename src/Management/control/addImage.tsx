@@ -1,21 +1,25 @@
 import React, { useState } from 'react';
-
+import { useLocation } from 'react-router';
+import { makeApiCall } from '../../makeApiCall.tsx';
+import { useNavigate } from 'react-router-dom';
 const ImageUpload = () => {
   const [images, setImages] = useState<File[]>([]);
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+  const id = searchParams.get('id');
+  const navigate = useNavigate();
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
-
     if (files.length > 8) {
       alert('You can only upload up to 8 images.');
       return;
     }
-
     const newImages = Array.from(files).slice(0, 8);
     setImages(newImages);
-
     const previews = newImages.map(file => URL.createObjectURL(file));
     setImagePreviews(previews);
   };
@@ -27,7 +31,22 @@ const ImageUpload = () => {
     setImages(newImages);
     setImagePreviews(newPreviews);
   };
-
+  const handleSubmit = () => {
+    setIsLoading(true);
+    console.log(id);
+    makeApiCall({
+      method: 'POST',
+      url: `/products/${id}/upload-photos`,
+      content: 'multipart',
+      data: images,
+      auth: true,
+    })
+      .then(() => navigate('/products'))
+      .catch(error => {
+        console.log(error);
+      })
+      .finally(() => setIsLoading(false));
+  };
   return (
     <div>
       <label
@@ -68,6 +87,24 @@ const ImageUpload = () => {
           </div>
         ))}
       </div>
+      <button
+        disabled={isLoading}
+        onClick={handleSubmit}
+        className={`w-full px-4 py-2 text-white font-semibold rounded-lg shadow-md focus:outline-none ${
+          isLoading
+            ? 'bg-l-btnHover dark:bg-d-btnHover cursor-not-allowed'
+            : 'bg-l-btn dark:bg-d-btn hover:bg-l-btnHover dark:hover:bg-d-btnHover'
+        }`}
+      >
+        {isLoading ? (
+          <div className="flex items-center justify-center space-x-2">
+            <span>Loading</span>
+            <div className="w-4 h-4 border-2 border-l-btnText border-t-transparent rounded-full animate-spin"></div>
+          </div>
+        ) : (
+          'Upload'
+        )}
+      </button>
     </div>
   );
 };

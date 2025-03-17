@@ -10,22 +10,30 @@ import Cart from './Cart/cart.tsx';
 import PastOrders from './Cart/orders.tsx';
 import Product from './Product/product.tsx';
 import AdminPanel from './Management/adminPanel.tsx';
-import Users from './Management/List/users.tsx';
-import Sales from './Management/List/sales.tsx';
-import Products from './Management/List/products.tsx';
-import Orders from './Management/List/orders.tsx';
-import AddRemove from './Management/List/add_remove.tsx';
-import Categories from './Management/List/categories.tsx';
+import Users from './Management/pages/users.tsx';
+import Sales from './Management/pages/sales.tsx';
+import Products from './Management/pages/products.tsx';
+import Orders from './Management/pages/orders.tsx';
+import AddRemove from './Management/control/add_remove.tsx';
+import Categories from './Management/pages/categories.tsx';
 import AllProducts from './Product/allProducts.tsx';
 import HelpCenter from './Help/helpCenter.tsx';
 import ContactUs from './Help/contactUs.tsx';
-import EditProduct from './Management/List/editProduct.tsx';
-import AddImage from './Management/List/addImage.tsx';
-import EditUser from './Management/List/editUser.tsx';
+import EditProduct from './Management/control/editProduct.tsx';
+import AddImage from './Management/control/addImage.tsx';
+import EditUser from './Management/control/editUser.tsx';
 import React from 'react';
 import Wishlist from './Wishlist/wishlist.tsx';
-
-//import VerifyAccount from './Authentication/verification.tsx';
+import VerifyAccount from './Authentication/verification.tsx';
+import Others from './Management/pages/others.tsx';
+import Country from './Management/others/country.tsx';
+import Coupon from './Management/others/coupon.tsx';
+import Discount from './Management/others/discount.tsx';
+import Promo from './Management/others/promo.tsx';
+import Store from './Management/others/store.tsx';
+import CouponControl from './Management/control/coupon_control.tsx';
+import CountryControl from './Management/control/country_control.tsx';
+import StoreControl from './Management/control/store_control.tsx';
 
 function App() {
   return (
@@ -36,7 +44,7 @@ function App() {
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/auth/login" element={<Login />} />
         <Route path="/auth/signup" element={<SignUp />} />
-        {/*<Route path="/verifyaccount" element={<VerifyAccount />} />*/}
+        <Route path="/verifyaccount" element={<VerifyAccount />} />
         <Route path="/auth/forgetpassword" element={<ForgetPassword />} />
         <Route path="/auth/changepassword" element={<ChangePassword />} />
         <Route path="/wishlist" element={<Wishlist />} />
@@ -55,6 +63,16 @@ function App() {
           <Route path="addImage" element={<AddImage />} />
           <Route path="editProduct" element={<EditProduct />} />
           <Route path="editUser" element={<EditUser />} />
+          <Route path="others" element={<Others />}>
+            <Route path="country" element={<Country />} />
+            <Route path="coupon" element={<Coupon />} />
+            <Route path="discount" element={<Discount />} />
+            <Route path="promo" element={<Promo />} />
+            <Route path="store" element={<Store />} />
+            <Route path="coupon_control" element={<CouponControl />} />
+            <Route path="country_control" element={<CountryControl />} />
+            <Route path="store_control" element={<StoreControl />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
