@@ -39,9 +39,9 @@ export default function Home() {
         </div>
       </div>
 
-      <ProductSlideShow />
-      <ProductSlideShow />
-      <ProductSlideShow />
+      <ProductSlideShow name="Most Recent" />
+      <ProductSlideShow name="Best Seller" />
+      <ProductSlideShow name="Special Offers" />
       <Footer />
     </div>
   );

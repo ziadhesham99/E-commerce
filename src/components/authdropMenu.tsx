@@ -13,8 +13,8 @@ function AuthDropdownMenu() {
   };
 
   useEffect(() => {
-    setIsLoggedIn(!!Cookies.get('userId'));
-  }, [Cookies.get('userId')]); // Re-run when userId changes
+    setIsLoggedIn(Cookies.get('isLoggedIn') === 'true');
+  }, [Cookies.get('isLoggedIn')]);
 
   const handleLogOut = () => {
     makeApiCall({
@@ -24,6 +24,7 @@ function AuthDropdownMenu() {
     })
       .then(() => {
         Cookies.remove('userId');
+        Cookies.remove('isLoggedIn');
         window.location.replace('/auth/login');
       })
       .catch(err => console.error('Logout failed:', err));

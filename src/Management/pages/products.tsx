@@ -84,7 +84,7 @@ export default function Products() {
               <button
                 className={`w-[12%] md:w-[8%] flex justify-center rounded-md p-1 ml-auto bg-green-800 hover:bg-green-500`}
               >
-                <Link to={`/adminPanel/editProduct?id=${product.id}`}>
+                <Link to={`/admin/editProduct?id=${product.id}`}>
                   <FaPen size={20} />
                 </Link>
               </button>
@@ -127,7 +127,7 @@ export default function Products() {
         </div>
         <div className={`absolute right-0 bottom-0 grid`}>
           <Link
-            to="/adminPanel/add_remove?action=addProduct"
+            to="/admin/add_remove?action=addProduct"
             className={` bottom-0 bg-green-800 hover:bg-green-500 rounded-md p-2 m-2`}
           >
             Add Product

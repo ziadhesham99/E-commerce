@@ -22,7 +22,6 @@ import ContactUs from './Help/contactUs.tsx';
 import EditProduct from './Management/control/editProduct.tsx';
 import AddImage from './Management/control/addImage.tsx';
 import EditUser from './Management/control/editUser.tsx';
-import React from 'react';
 import Wishlist from './Wishlist/wishlist.tsx';
 import VerifyAccount from './Authentication/verification.tsx';
 import Others from './Management/pages/others.tsx';
@@ -34,7 +33,8 @@ import Store from './Management/others/store.tsx';
 import CouponControl from './Management/control/coupon_control.tsx';
 import CountryControl from './Management/control/country_control.tsx';
 import StoreControl from './Management/control/store_control.tsx';
-
+import DiscountControl from './Management/control/discount_control.tsx';
+import CheckoutPage from '@/checkOut/ckeckOut.tsx';
 function App() {
   return (
     <div>
@@ -51,9 +51,10 @@ function App() {
         <Route path="/pastorders" element={<PastOrders />} />
         <Route path="/helpcenter" element={<HelpCenter />} />
         <Route path="/contactus" element={<ContactUs />} />
-        <Route path="/product" element={<Product />} />
-        <Route path="/allproducts" element={<AllProducts />} />
-        <Route path="/adminPanel" element={<AdminPanel />}>
+        <Route path="/products/product" element={<Product />} />
+        <Route path="/products" element={<AllProducts />} />
+        <Route path="/cart/checkout" element={<CheckoutPage />} />
+        <Route path="/admin" element={<AdminPanel />}>
           <Route path="users" element={<Users />} />
           <Route path="products" element={<Products />} />
           <Route path="categories" element={<Categories />} />
@@ -72,6 +73,7 @@ function App() {
             <Route path="coupon_control" element={<CouponControl />} />
             <Route path="country_control" element={<CountryControl />} />
             <Route path="store_control" element={<StoreControl />} />
+            <Route path="discount_control" element={<DiscountControl />} />
           </Route>
         </Route>
 

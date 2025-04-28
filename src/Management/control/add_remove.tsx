@@ -22,13 +22,11 @@ export default function AddRemove() {
       }[];
     }[]
   >([]);
-
   const [newItemSize, setNewItemSize] = useState('');
   const [newItemPrice, setNewItemPrice] = useState<number>(0);
   const [newItemQuantity, setNewItemQuantity] = useState<number>(0);
   const [newItemColor, setNewItemColor] = useState('');
   const [newItemStoreName, setNewItemStoreName] = useState('');
-
   const [categoriesArray, setCategoriesArray] = useState<string[]>([]);
   const [categories, setCategories] = useState([]);
   const [sizeDescription, setSizeDescription] = useState('');
@@ -55,7 +53,7 @@ export default function AddRemove() {
         });
         showAlert(categoryName);
         setIsLoading(false);
-        navigate(`/adminPanel/${prevPage}`);
+        navigate(`/admin/${prevPage}`);
       } catch (error) {
         console.error('Error adding category:', error);
         setIsLoading(false);
@@ -106,7 +104,7 @@ export default function AddRemove() {
 
         showAlert(title);
         setIsLoading(false);
-        navigate(`/adminPanel/addImage?id=${productId}`);
+        navigate(`/admin/addImage?id=${productId}`);
       } catch (error) {
         console.error('Error adding product:', error);
         setIsLoading(false);
@@ -144,7 +142,7 @@ export default function AddRemove() {
     if (
       newItemSize.trim() !== '' &&
       newItemPrice > 0 &&
-      newItemQuantity > 0 &&
+      newItemQuantity >= 0 &&
       newItemStoreName.trim() !== ''
     ) {
       const newItem = {
@@ -171,15 +169,6 @@ export default function AddRemove() {
   const removeItem = (index: number) => {
     setItems(items.filter((_, i) => i !== index));
   };
-
-  const handleCategoryChange = (category: string) => {
-    if (categoriesArray.includes(category)) {
-      setCategoriesArray(categoriesArray.filter(item => item !== category));
-    } else {
-      setCategoriesArray([...categoriesArray, category]);
-    }
-  };
-
   useEffect(() => {
     fetchCategories();
   }, []);
@@ -188,7 +177,7 @@ export default function AddRemove() {
     <div className={'p-1'}>
       <Link
         className=" bg-l-btn hover:bg-l-btnHover rounded-md p-2 dark:bg-d-btn dark:hover:bg-d-btnHover"
-        to={`/adminPanel/${prevPage}`}
+        to={`/admin/${prevPage}`}
       >
         Back
       </Link>

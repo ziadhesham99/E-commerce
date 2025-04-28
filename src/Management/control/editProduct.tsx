@@ -1,32 +1,19 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { makeApiCall } from '../../makeApiCall.tsx';
 
 export default function EditProduct() {
   const [searchParams] = useSearchParams();
   const productId = searchParams.get('id');
-
   const navigate = useNavigate();
-
-  const [isLoading, setIsLoading] = useState(false);
-
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [returnable, setReturnable] = useState(false);
   const [replaceable, setReplaceable] = useState(false);
   const [tags, setTags] = useState<string[]>([]);
   const [newTag, setNewTag] = useState('');
-
-  const [categoriesArray, setCategoriesArray] = useState<string[]>([]);
-  const [categories, setCategories] = useState<{ id: string; name: string }[]>(
-    [],
-  );
-
-  const [sizeDescription, setSizeDescription] = useState('');
-
   const [items, setItems] = useState<
     {
-      id?: string;
       size: string;
       price: number;
       color?: string;
@@ -36,15 +23,16 @@ export default function EditProduct() {
       }[];
     }[]
   >([]);
-
   const [newItemSize, setNewItemSize] = useState('');
   const [newItemPrice, setNewItemPrice] = useState<number>(0);
   const [newItemQuantity, setNewItemQuantity] = useState<number>(0);
   const [newItemColor, setNewItemColor] = useState('');
   const [newItemStoreName, setNewItemStoreName] = useState('');
-
+  const [categoriesArray, setCategoriesArray] = useState<string[]>([]);
+  const [categories, setCategories] = useState([]);
+  const [sizeDescription, setSizeDescription] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const prevPage = 'products';
-
   const fetchProduct = async () => {
     try {
       const res = await makeApiCall({
@@ -78,15 +66,6 @@ export default function EditProduct() {
       console.error('Error fetching categories:', error);
     }
   };
-
-  const handleCategoryChange = (categoryId: string) => {
-    if (categoriesArray.includes(categoryId)) {
-      setCategoriesArray(categoriesArray.filter(cat => cat !== categoryId));
-    } else {
-      setCategoriesArray([...categoriesArray, categoryId]);
-    }
-  };
-
   const addTag = () => {
     if (newTag.trim() !== '') {
       setTags([...tags, newTag.trim()]);
@@ -97,13 +76,12 @@ export default function EditProduct() {
   const removeTag = (index: number) => {
     setTags(tags.filter((_, i) => i !== index));
   };
-
   const addItem = () => {
     if (
-      newItemSize.trim() &&
+      newItemSize.trim() !== '' &&
       newItemPrice > 0 &&
-      newItemQuantity > 0 &&
-      newItemStoreName.trim()
+      newItemQuantity >= 0 &&
+      newItemStoreName.trim() !== ''
     ) {
       const newItem = {
         size: newItemSize.trim(),
@@ -118,7 +96,6 @@ export default function EditProduct() {
       };
 
       setItems([...items, newItem]);
-
       setNewItemSize('');
       setNewItemPrice(0);
       setNewItemQuantity(0);
@@ -136,17 +113,16 @@ export default function EditProduct() {
     setIsLoading(true);
 
     const phaseOneData = {
-      title,
-      description,
-      returnable,
-      replaceable,
-      tags,
+      title: title,
+      description: description,
+      returnable: returnable,
+      replaceable: replaceable,
+      tags: tags,
       categories: categoriesArray,
-      sizeDescription,
+      sizeDescription: sizeDescription,
     };
 
     try {
-      // Update product details
       await makeApiCall({
         method: 'PATCH',
         url: `/products/${productId}`,
@@ -154,7 +130,6 @@ export default function EditProduct() {
         data: phaseOneData,
       });
 
-      // Update product items
       await makeApiCall({
         method: 'PATCH',
         url: `/products/${productId}/items`,
@@ -163,7 +138,7 @@ export default function EditProduct() {
       });
 
       window.alert(`Successfully updated ${title}`);
-      navigate(`/adminPanel/${prevPage}`);
+      navigate(`admin/addImage?id=${productId}?action=PATCH`);
     } catch (error) {
       console.error('Error updating product:', error);
     } finally {
@@ -173,27 +148,21 @@ export default function EditProduct() {
 
   useEffect(() => {
     if (!productId) {
-      navigate(`/adminPanel/${prevPage}`);
+      navigate(`/admin/${prevPage}`);
       return;
     }
-
     fetchProduct();
     fetchCategories();
   }, [productId]);
 
   return (
-    <div className="p-4">
-      <div className="flex items-center gap-2 mb-4">
-        <button className="bg-l-btn hover:bg-l-btnHover dark:bg-d-btn dark:hover:bg-d-btnHover rounded-md p-2">
-          <Link
-            to={`/adminPanel/${prevPage}`}
-            className="text-l-btnText dark:text-d-btnText"
-          >
-            Back
-          </Link>
-        </button>
-      </div>
-
+    <div className="p-1">
+      <Link
+        className=" bg-l-btn hover:bg-l-btnHover rounded-md p-2 dark:bg-d-btn dark:hover:bg-d-btnHover"
+        to={`/admin/${prevPage}`}
+      >
+        Back
+      </Link>
       <div className="flex justify-center">
         <form
           onSubmit={handleSubmit}
@@ -202,45 +171,56 @@ export default function EditProduct() {
           <h2 className="text-xl font-bold mb-4 text-l-primary dark:text-d-primary">
             Edit Product
           </h2>
-
-          {/* Title */}
-          <label htmlFor="title">Title</label>
+          <label htmlFor="title" className="block text-sm font-medium">
+            Title
+          </label>
           <input
-            id="title"
             type="text"
+            id="title"
             value={title}
             onChange={e => setTitle(e.target.value)}
-            className="bg-l-sbg dark:bg-d-sbg px-4 py-2 border rounded-md"
             required
+            className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+            placeholder="Enter Title"
           />
 
           {/* Description */}
-          <label htmlFor="description">Description</label>
+          <label htmlFor="description" className="block text-sm font-medium">
+            Description
+          </label>
           <textarea
             id="description"
             value={description}
             onChange={e => setDescription(e.target.value)}
-            className="bg-l-sbg dark:bg-d-sbg px-4 py-2 border rounded-md"
             required
+            className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+            placeholder="Enter Description"
           />
 
           {/* Size Description URL */}
-          <label htmlFor="sizeDescription">Size Description URL</label>
+          <label
+            htmlFor="sizeDescription"
+            className="block text-sm font-medium"
+          >
+            Size Description URL
+          </label>
           <input
-            id="sizeDescription"
             type="text"
+            id="sizeDescription"
             value={sizeDescription}
             onChange={e => setSizeDescription(e.target.value)}
-            className="bg-l-sbg dark:bg-d-sbg px-4 py-2 border rounded-md"
             required
+            className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+            placeholder="Enter sizeDescription URL"
           />
 
           {/* Returnable */}
-          <label>Returnable</label>
-          <div className="flex gap-4">
+          <label className="block text-sm font-medium">Returnable</label>
+          <div className="flex items-center gap-2">
             <label>
               <input
                 type="radio"
+                name="returnable"
                 checked={returnable}
                 onChange={() => setReturnable(true)}
               />{' '}
@@ -249,6 +229,7 @@ export default function EditProduct() {
             <label>
               <input
                 type="radio"
+                name="returnable"
                 checked={!returnable}
                 onChange={() => setReturnable(false)}
               />{' '}
@@ -257,11 +238,12 @@ export default function EditProduct() {
           </div>
 
           {/* Replaceable */}
-          <label>Replaceable</label>
-          <div className="flex gap-4">
+          <label className="block text-sm font-medium">Replaceable</label>
+          <div className="flex items-center gap-2">
             <label>
               <input
                 type="radio"
+                name="replaceable"
                 checked={replaceable}
                 onChange={() => setReplaceable(true)}
               />{' '}
@@ -270,6 +252,7 @@ export default function EditProduct() {
             <label>
               <input
                 type="radio"
+                name="replaceable"
                 checked={!replaceable}
                 onChange={() => setReplaceable(false)}
               />{' '}
@@ -278,134 +261,167 @@ export default function EditProduct() {
           </div>
 
           {/* Tags */}
-          <label>Tags</label>
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={newTag}
-              onChange={e => setNewTag(e.target.value)}
-              className="bg-l-sbg dark:bg-d-sbg px-4 py-2 border rounded-md"
-              placeholder="New Tag"
-            />
-            <button
-              type="button"
-              onClick={addTag}
-              className="bg-l-btn hover:bg-l-btnHover dark:bg-d-btn dark:hover:bg-d-btnHover px-4 py-2 text-l-btnText dark:text-d-btnText rounded-md"
-            >
-              Add
-            </button>
-          </div>
-          <ul className="flex flex-wrap gap-2">
+          <label htmlFor="newTag" className="block text-sm font-medium">
+            Add Tag
+          </label>
+          <input
+            type="text"
+            id="newTag"
+            value={newTag}
+            onChange={e => setNewTag(e.target.value)}
+            className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+            placeholder="Add Tag"
+          />
+          <button
+            type="button"
+            onClick={addTag}
+            className="px-4 py-2 bg-l-btn text-l-btnText dark:bg-d-btn dark:text-d-btnText rounded-md"
+          >
+            Add Tag
+          </button>
+          <ul>
             {tags.map((tag, index) => (
-              <li
-                key={index}
-                className="flex items-center bg-l-sbg dark:bg-d-sbg px-2 py-1 rounded-md"
-              >
+              <li key={index} className="flex justify-between items-center">
                 {tag}
                 <button
                   type="button"
                   onClick={() => removeTag(index)}
-                  className="ml-2 text-error"
+                  className="text-red-600"
                 >
-                  ✕
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+          {/* Items */}
+          <label htmlFor="newItemSize" className="block text-sm font-medium">
+            Item Size
+          </label>
+          <input
+            type="text"
+            id="newItemSize"
+            value={newItemSize}
+            onChange={e => setNewItemSize(e.target.value)}
+            className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+            placeholder="Enter Size"
+          />
+
+          <label htmlFor="newItemPrice" className="block text-sm font-medium">
+            Item Price
+          </label>
+          <input
+            type="number"
+            id="newItemPrice"
+            value={newItemPrice}
+            onChange={e => setNewItemPrice(parseFloat(e.target.value))}
+            className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+            placeholder="Enter Price"
+          />
+
+          <label
+            htmlFor="newItemQuantity"
+            className="block text-sm font-medium"
+          >
+            Item Quantity
+          </label>
+          <input
+            type="number"
+            id="newItemQuantity"
+            value={newItemQuantity}
+            onChange={e => setNewItemQuantity(parseInt(e.target.value))}
+            className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+            placeholder="Enter Quantity"
+          />
+
+          <label
+            htmlFor="newItemStoreName"
+            className="block text-sm font-medium"
+          >
+            Store Name
+          </label>
+          <input
+            type="text"
+            id="newItemStoreName"
+            value={newItemStoreName}
+            onChange={e => setNewItemStoreName(e.target.value)}
+            className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+            placeholder="Enter Store Name"
+          />
+
+          <label htmlFor="newItemColor" className="block text-sm font-medium">
+            Item Color (Optional)
+          </label>
+          <input
+            type="text"
+            id="newItemColor"
+            value={newItemColor}
+            onChange={e => setNewItemColor(e.target.value)}
+            className="bg-l-sbg dark:bg-d-sbg w-full px-4 py-2 my-1 border rounded-md"
+            placeholder="Enter Color (Optional)"
+          />
+
+          <button
+            type="button"
+            onClick={addItem}
+            className="px-4 py-2 bg-l-btn text-l-btnText dark:bg-d-btn dark:text-d-btnText rounded-md"
+          >
+            Add Item
+          </button>
+
+          <ul>
+            {items.map((item, index) => (
+              <li key={index} className="flex justify-between items-center">
+                Size: {item.size}, Price: {item.price}, Color:{' '}
+                {item.color || ''} | Store: {item.store[0].name}, Quantity:{' '}
+                {item.store[0].quantity}
+                <button
+                  type="button"
+                  onClick={() => removeItem(index)}
+                  className="text-red-600 ml-4"
+                >
+                  Remove
                 </button>
               </li>
             ))}
           </ul>
 
           {/* Categories */}
-          <label>Categories</label>
-          <div className="grid grid-cols-2 gap-2">
-            {categories.map(cat => (
-              <label key={cat.id} className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  checked={categoriesArray.includes(cat.id)}
-                  onChange={() => handleCategoryChange(cat.id)}
-                />
-                {cat.name}
-              </label>
+          <label
+            htmlFor="categories"
+            className="block text-sm font-medium text-l-secondary dark:text-d-secondary"
+          >
+            Categories
+          </label>
+          <select
+            id="categories"
+            className={`bg - l - sbg dark:bg-d-sbg text-l-secondary dark:text-d-secondary px-4 py-2 my-2 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus`}
+            multiple
+            value={categoriesArray}
+            onChange={e => {
+              const selectedValues = Array.from(
+                e.target.selectedOptions,
+                option => option.value,
+              );
+              setCategoriesArray(prevState => {
+                const updatedState = [...prevState];
+                selectedValues.forEach(value => {
+                  const index = updatedState.indexOf(value);
+                  if (index > -1) {
+                    updatedState.splice(index, 1);
+                  } else {
+                    updatedState.push(value);
+                  }
+                });
+                return updatedState;
+              });
+            }}
+          >
+            {categories.map((category, index) => (
+              <option value={category.name} key={index}>
+                {category.name}
+              </option>
             ))}
-          </div>
-
-          {/* Items */}
-          <h3 className="text-lg font-bold mt-4">Items</h3>
-
-          <div className="grid gap-2">
-            {items.map((item, index) => (
-              <div
-                key={index}
-                className="flex justify-between items-center bg-l-sbg dark:bg-d-sbg px-4 py-2 rounded-md"
-              >
-                <span>
-                  Size: {item.size} | Price: {item.price} | Color:{' '}
-                  {item.color || 'N/A'} | Store: {item.store[0]?.name} | Qty:{' '}
-                  {item.store[0]?.quantity}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => removeItem(index)}
-                  className="text-error ml-2"
-                >
-                  Remove
-                </button>
-              </div>
-            ))}
-          </div>
-
-          {/* Add New Item */}
-          <div className="grid gap-2 border-t pt-4">
-            <h4 className="font-bold">Add New Item</h4>
-
-            <input
-              type="text"
-              placeholder="Size"
-              value={newItemSize}
-              onChange={e => setNewItemSize(e.target.value)}
-              className="bg-l-sbg dark:bg-d-sbg px-4 py-2 border rounded-md"
-            />
-
-            <input
-              type="number"
-              placeholder="Price"
-              value={newItemPrice}
-              onChange={e => setNewItemPrice(parseFloat(e.target.value))}
-              className="bg-l-sbg dark:bg-d-sbg px-4 py-2 border rounded-md"
-            />
-
-            <input
-              type="text"
-              placeholder="Color (optional)"
-              value={newItemColor}
-              onChange={e => setNewItemColor(e.target.value)}
-              className="bg-l-sbg dark:bg-d-sbg px-4 py-2 border rounded-md"
-            />
-
-            <input
-              type="text"
-              placeholder="Store Name"
-              value={newItemStoreName}
-              onChange={e => setNewItemStoreName(e.target.value)}
-              className="bg-l-sbg dark:bg-d-sbg px-4 py-2 border rounded-md"
-            />
-
-            <input
-              type="number"
-              placeholder="Quantity"
-              value={newItemQuantity}
-              onChange={e => setNewItemQuantity(parseInt(e.target.value))}
-              className="bg-l-sbg dark:bg-d-sbg px-4 py-2 border rounded-md"
-            />
-
-            <button
-              type="button"
-              onClick={addItem}
-              className="bg-l-btn hover:bg-l-btnHover dark:bg-d-btn dark:hover:bg-d-btnHover px-4 py-2 text-l-btnText dark:text-d-btnText rounded-md"
-            >
-              Add Item
-            </button>
-          </div>
-
+          </select>
           {/* Submit */}
           <button
             type="submit"

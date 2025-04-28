@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useDarkMode, useIdStore } from '../store';
+import { useDarkMode, useIdStore, useIsLoggedIn } from '../store';
 import { makeApiCall } from '../makeApiCall';
 
 function Login() {
@@ -12,7 +12,7 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const setUserId = useIdStore(state => state.setUserId);
-
+  const setIsLoggedIn = useIsLoggedIn(state => state.setIsLoggedIn);
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
@@ -28,6 +28,7 @@ function Login() {
     })
       .then(res => {
         setUserId(res.id);
+        setIsLoggedIn(true);
         navigate('/');
       })
       .catch(error => {
