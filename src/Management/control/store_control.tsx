@@ -18,14 +18,14 @@ export default function StoreControl() {
       auth: true,
       data,
     })
-      .then(() => navigate('/adminPanel/others/store'))
+      .then(() => navigate('/admin/others/store'))
       .finally(() => setIsLoading(false));
   };
   return (
     <div className={'p-1'}>
       <Link
         className="bg-l-btn hover:bg-l-btnHover rounded-md p-2 dark:bg-d-btn dark:hover:bg-d-btnHover"
-        to={`/adminPanel/store`}
+        to={`/admin/store`}
       >
         Back
       </Link>

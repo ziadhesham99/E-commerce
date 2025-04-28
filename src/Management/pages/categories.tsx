@@ -109,7 +109,7 @@ export default function Categories() {
         </div>
         <div className="absolute right-0 bottom-0 grid">
           <Link
-            to="/adminPanel/add_remove?action=addCategory"
+            to="/admin/add_remove?action=addCategory"
             className="bg-green-800 hover:bg-green-500 rounded-md p-2 m-2"
           >
             Add Category

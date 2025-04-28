@@ -33,7 +33,6 @@ export default function Country() {
       await makeApiCall({
         method: 'DELETE',
         url: `/countries/${name}`,
-        data: name,
         auth: true,
       });
       await fetchCountries();
@@ -106,7 +105,7 @@ export default function Country() {
         </div>
         <div className="absolute right-0 bottom-0 grid">
           <Link
-            to="/adminPanel/others/country_control"
+            to="/admin/others/country_control"
             className="bg-green-800 hover:bg-green-500 rounded-md p-2 m-2"
           >
             Add Country

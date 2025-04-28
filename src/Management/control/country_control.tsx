@@ -21,14 +21,14 @@ export default function CountryControl() {
       auth: true,
       data,
     })
-      .then(() => navigate('/adminPanel/others/country'))
+      .then(() => navigate('/admin/others/country'))
       .finally(() => setIsLoading(false));
   };
   return (
     <div className={'p-1'}>
       <Link
         className="bg-l-btn hover:bg-l-btnHover rounded-md p-2 dark:bg-d-btn dark:hover:bg-d-btnHover"
-        to={`/adminPanel/country`}
+        to={`/admin/country`}
       >
         Back
       </Link>

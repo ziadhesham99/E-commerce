@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useDarkMode } from '../store.tsx';
+import { useDarkMode, useIdStore, useIsLoggedIn } from '../store.tsx';
 import { makeApiCall } from '../makeApiCall.tsx';
 import { FaArrowLeft } from 'react-icons/fa';
 
@@ -19,11 +19,13 @@ function SignUp() {
   const [details, setDetails] = useState('');
   const [label, setLabel] = useState('');
   const [birthDate, setBirthDate] = useState('');
-  const [country] = useState('Egypt');
+  // const [country] = useState('Egypt');
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
   const labelText = ['Home', 'Work', 'Other'];
   const navigate = useNavigate();
   //const [selectedLabel , setSelectedLabel] =useState("");
+  const setUserId = useIdStore(state => state.setUserId);
+  const setIsLoggedIn = useIsLoggedIn(state => state.setIsLoggedIn);
 
   const setValue = setter => event => setter(event.target.value);
 
@@ -34,30 +36,30 @@ function SignUp() {
       firstname: firstname,
       lastname: lastname,
       gender: gender,
-      phoneNumber: phoneNumber,
+      // phoneNumber: phoneNumber,
       password: password,
       confirmPassword: confirmPassword,
       birthdate: new Date(birthDate).toISOString(),
-      country: country,
-      address: address,
-      apartment: apartment,
-      floor: floor,
-      details: details,
-      label: label,
+      // country: country,
+      // address: address,
+      // apartment: apartment,
+      // floor: floor,
+      // details: details,
+      // label: label,
     };
-    console.log(data);
     makeApiCall({
       method: 'POST',
       url: '/auth/register',
       data,
     })
-      .then(value => {
-        console.log(value);
+      .then(res => {
+        setUserId(res.id);
+        setIsLoggedIn(true);
+        navigate('/');
       })
       .catch(error => {
         console.log(error);
       });
-    navigate('/auth/login');
   };
 
   return (

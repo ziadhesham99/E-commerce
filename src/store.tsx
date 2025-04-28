@@ -2,6 +2,19 @@ import { create } from 'zustand';
 import Cookies from 'js-cookie';
 import axios from 'axios';
 
+interface IsLoggedInStore {
+  isLoggedIn: boolean;
+  setIsLoggedIn: (isLoggedIn: boolean) => void;
+}
+
+export const useIsLoggedIn = create<IsLoggedInStore>(set => ({
+  isLoggedIn: Cookies.get('isLoggedIn') === 'true',
+  setIsLoggedIn: isLoggedIn => {
+    Cookies.set('isLoggedIn', `${isLoggedIn}`, { expires: 30 });
+    set({ isLoggedIn: isLoggedIn });
+  },
+}));
+
 interface LanguageStore {
   language: string;
   setLanguage: (lang: string) => void;

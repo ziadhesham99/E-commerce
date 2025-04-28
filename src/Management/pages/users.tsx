@@ -60,7 +60,7 @@ export default function Users() {
               </p>
               <p className="w-1/4 overflow-hidden">{user.role}</p>
               <Link
-                to={`/adminPanel/editUser?id=${user.id}`}
+                to={`/admin/editUser?id=${user.id}`}
                 className={`w-[12%] md:w-[8%] flex justify-center rounded-md p-1 ml-auto bg-green-800 hover:bg-green-500`}
               >
                 <FaPen size={20} />

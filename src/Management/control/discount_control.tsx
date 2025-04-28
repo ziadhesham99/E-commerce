@@ -33,14 +33,14 @@ export default function DiscountControl() {
       auth: true,
       data,
     })
-      .then(() => navigate('/adminPanel/others/discount'))
+      .then(() => navigate('/admin/others/discount'))
       .finally(() => setIsLoading(false));
   };
   return (
     <div className={'p-1'}>
       <Link
         className="bg-l-btn hover:bg-l-btnHover rounded-md p-2 dark:bg-d-btn dark:hover:bg-d-btnHover"
-        to={`/adminPanel/discount`}
+        to={`/admin/discount`}
       >
         Back
       </Link>

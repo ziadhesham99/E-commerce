@@ -94,10 +94,7 @@ const ProfilePage = () => {
       method: 'PATCH',
       url: `/users/${userData.id}`,
       auth: true,
-      data: {
-        firstname: editedData.firstname,
-        lastname: editedData.lastname,
-      },
+      data: userData,
     })
       .then(updatedUser => {
         setUserData(updatedUser);

@@ -2,12 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Hide scrollbar for WebKit browsers (Chrome, Safari) */
 .no-scrollbar::-webkit-scrollbar {
     display: none; /* Hide scrollbar */
 }
-
-/* Hide scrollbar for Firefox */
 .no-scrollbar {
-    scrollbar-width: none; /* Hide scrollbar */
+    scrollbar-width: none;
 }
+
+.no-spinner::-webkit-outer-spin-button,
+.no-spinner::-webkit-inner-spin-button {
+        @apply appearance-none m-0;
+    }
+
+.no-spinner {
+        -moz-appearance: textfield;
+    }

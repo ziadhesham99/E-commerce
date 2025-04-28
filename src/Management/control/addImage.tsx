@@ -32,16 +32,21 @@ const ImageUpload = () => {
     setImagePreviews(newPreviews);
   };
   const handleSubmit = () => {
+    if (!id || images.length === 0) return;
     setIsLoading(true);
-    console.log(id);
+    const formData = new FormData();
+
+    images.map(image => {
+      formData.append('images', image);
+    });
     makeApiCall({
       method: 'POST',
       url: `/products/${id}/upload-photos`,
       content: 'multipart',
-      data: images,
+      data: formData,
       auth: true,
     })
-      .then(() => navigate('/products'))
+      .then(() => navigate('/admin/products'))
       .catch(error => {
         console.log(error);
       })

@@ -111,7 +111,7 @@ export default function Coupon() {
         </div>
         <div className="absolute right-0 bottom-0 grid">
           <Link
-            to="/adminPanel/others/coupon_control"
+            to="/admin/others/coupon_control"
             className="bg-green-800 hover:bg-green-500 rounded-md p-2 m-2"
           >
             Add Coupon
