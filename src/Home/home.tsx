@@ -1,6 +1,6 @@
 import NavBar from '../components/navBar.tsx';
 import { useDarkMode } from '../store.tsx';
-import ProductSlideShow from './productsCarousel.tsx';
+import ProductSlideShow from '../components/productsCarousel.tsx';
 import Footer from '../footer/footer.tsx';
 import CategoryNavbar from '../components/catNavBar.tsx';
 import FocusCarousel from '../components/focusCarousel.tsx';
@@ -39,9 +39,9 @@ export default function Home() {
         </div>
       </div>
 
-      <ProductSlideShow />
-      <ProductSlideShow />
-      <ProductSlideShow />
+      <ProductSlideShow name="Most Recent" />
+      <ProductSlideShow name="Best Seller" />
+      <ProductSlideShow name="Special Offers" />
       <Footer />
     </div>
   );

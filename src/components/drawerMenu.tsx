@@ -2,11 +2,10 @@ import { useSideMenuState } from '../store.tsx';
 import { Link } from 'react-router-dom';
 import LanguageSwitcher from '../language/LanguageSwitcher.tsx';
 import ToggleDarkMode from './toggleDarkMode.tsx';
-
-
+import React from 'react';
+import { t } from 'i18next';
 
 export default function DrawerMenu() {
-
   const isActive = useSideMenuState(state => state.isActive);
   const toggleMenuState = useSideMenuState(state => state.toggleSideMenu);
   return (
@@ -28,13 +27,10 @@ export default function DrawerMenu() {
               <Link to={'/'}>Home</Link>
             </li>
             <li className="text-xl text-l-primary dark:text-d-primary p-1.5">
-             <Link to={'/profile'}>Profile</Link>
+              <Link to={'/profile'}>Profile</Link>
             </li>
             <li className="text-xl text-l-primary dark:text-d-primary p-1.5">
-              Services
-            </li>
-            <li className="text-xl text-l-primary dark:text-d-primary p-1.5">
-              Contact
+              <Link to="/contactus">{t('Contact Us')}</Link>
             </li>
             <li>
               <LanguageSwitcher />

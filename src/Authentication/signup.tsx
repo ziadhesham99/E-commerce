@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useDarkMode } from '../store.tsx';
+import { Link, useNavigate } from 'react-router-dom';
+import { useDarkMode, useIdStore, useIsLoggedIn } from '../store.tsx';
 import { makeApiCall } from '../makeApiCall.tsx';
 import { FaArrowLeft } from 'react-icons/fa';
 
@@ -19,10 +19,13 @@ function SignUp() {
   const [details, setDetails] = useState('');
   const [label, setLabel] = useState('');
   const [birthDate, setBirthDate] = useState('');
-  const [country] = useState('Egypt');
+  // const [country] = useState('Egypt');
   const darkMode: boolean = useDarkMode(state => state.isDarkMode);
   const labelText = ['Home', 'Work', 'Other'];
+  const navigate = useNavigate();
   //const [selectedLabel , setSelectedLabel] =useState("");
+  const setUserId = useIdStore(state => state.setUserId);
+  const setIsLoggedIn = useIsLoggedIn(state => state.setIsLoggedIn);
 
   const setValue = setter => event => setter(event.target.value);
 
@@ -33,25 +36,26 @@ function SignUp() {
       firstname: firstname,
       lastname: lastname,
       gender: gender,
-      phoneNumber: phoneNumber,
+      // phoneNumber: phoneNumber,
       password: password,
       confirmPassword: confirmPassword,
       birthdate: new Date(birthDate).toISOString(),
-      country: country,
-      address: address,
-      apartment: apartment,
-      floor: floor,
-      details: details,
-      label: label,
+      // country: country,
+      // address: address,
+      // apartment: apartment,
+      // floor: floor,
+      // details: details,
+      // label: label,
     };
-    console.log(data);
     makeApiCall({
       method: 'POST',
       url: '/auth/register',
       data,
     })
-      .then(value => {
-        console.log(value);
+      .then(res => {
+        setUserId(res.id);
+        setIsLoggedIn(true);
+        navigate('/');
       })
       .catch(error => {
         console.log(error);
@@ -239,6 +243,7 @@ function SignUp() {
                   id="birthDate"
                   value={birthDate}
                   onChange={setValue(setBirthDate)}
+                  max={new Date().toISOString().split('T')[0]}
                   required
                   className="w-full px-4 py-2 mt-1 border rounded-md focus:outline-none border-l-formBorder dark:border-d-formBorder focus:ring-2 focus:ring-l-formText_Focus dark:focus:ring-d-formText_Focus"
                   placeholder="Enter your BirthDate"
